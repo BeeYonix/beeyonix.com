@@ -1,0 +1,13 @@
+{
+  "name": "BeeYonix",
+  "short_name": "BeeYonix",
+  "description": "Digital products. Built with purpose.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf5",
+  "theme_color": "#fffdf5",
+  "icons": [
+    { "src": "/assets/images/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

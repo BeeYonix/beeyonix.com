@@ -1,0 +1,64 @@
+{
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/custom-apps",
+      "destination": "/custom-apps/index.html"
+    },
+    {
+      "source": "/websites",
+      "destination": "/websites/index.html"
+    },
+    {
+      "source": "/low-code-websites",
+      "destination": "/low-code-websites/index.html"
+    },
+    {
+      "source": "/maintenance-websites",
+      "destination": "/maintenance-websites/index.html"
+    },
+    {
+      "source": "/hosting",
+      "destination": "/hosting/index.html"
+    },
+    {
+      "source": "/ai-tools",
+      "destination": "/ai-tools/index.html"
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/roadmap/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

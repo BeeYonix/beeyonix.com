@@ -1,0 +1,17 @@
+export const seoData = {
+  '/':['BeeYonix | Custom Software & Website Development','BeeYonix builds custom applications and business websites, supports WordPress and Shopify, and is developing practical AI tools for business workflows.'],
+  '/about':['About BeeYonix | Custom Software & Website Development','Learn about BeeYonix, our custom application and website development approach, project delivery principles, and planned AI product roadmap.'],
+  '/services':['Digital Services & Website Development | BeeYonix','Explore custom application development, business website design, WordPress and Shopify development, website maintenance, landing pages, and hosting and deployment support from BeeYonix.'],
+  '/custom-apps':['Custom Application Development Services | BeeYonix','Plan and build custom business applications, internal tools, portals, dashboards and workflows around your users, requirements and existing systems.'],
+  '/websites':['Website Design & Development Services | BeeYonix','Responsive website design and development for businesses that need clear content structure, thoughtful visual design, search-ready foundations and enquiry-focused user journeys.'],
+  '/low-code-websites':['WordPress & Shopify Website Development | BeeYonix','WordPress website development, Shopify store setup, theme customisation and editable page sections for teams that need practical content management.'],
+  '/maintenance-websites':['Website Maintenance & Landing Page Services | BeeYonix','Website content updates, bug fixes, landing page development, technical checks and ongoing improvements scoped around your site and campaign needs.'],
+  '/hosting':['Website Hosting & Deployment Services | BeeYonix','Website deployment, domain and DNS coordination, hosting configuration, production checks and launch support for websites and web applications.'],
+  '/ai-tools':['AI Tools for Business Automation | BeeYonix Roadmap','Explore BeeYonix’s planned AI tools for lead recovery and receptionist workflows, tender intelligence, and compliance management. These product concepts are in planning and are not yet available.'],
+  '/roadmap':['BeeYonix Product Roadmap | Stage 1 Services & Stage 2 AI Products','Explore the BeeYonix product roadmap: current custom application and website services, followed by planned in-house software and AI product concepts.'],
+  '/work':['Our Approach to Digital Projects | BeeYonix','See how BeeYonix approaches custom application development and website design, from discovery and UX planning through development, testing, deployment and handover.'],
+  '/faq':['FAQs | BeeYonix Website & Custom Software Services','Find answers about BeeYonix custom application development, website design, WordPress and Shopify projects, pricing, timelines, hosting and planned AI products.'],
+  '/contact':['Contact BeeYonix | Custom Application & Website Development','Contact BeeYonix about custom application development, website design and development, WordPress and Shopify websites, website maintenance, hosting and planned AI tools. Call, email or send a project enquiry.'],
+  '/privacy-policy':['Privacy Policy | BeeYonix','How BeeYonix handles information sent through project enquiries.'],
+  '/terms':['Terms & Conditions | BeeYonix','Terms for using the BeeYonix website.'],
+};

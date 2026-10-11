@@ -1,0 +1,29 @@
+# BeeYonix
+
+BeeYonix is a digital development brand focused on custom applications, website design and development, low-code websites, maintenance, hosting and deployment.
+
+## Stage 1: Services
+- Custom applications: /custom-apps
+- Website design and development: /websites
+- WordPress and Shopify websites: /low-code-websites
+- Website maintenance and landing pages: /maintenance-websites
+- Hosting and deployment: /hosting
+- Services directory: /services
+
+## Stage 2: Planned products
+- AI Lead Recovery / Receptionist
+- AI Tender Intelligence
+- AI Compliance / ISO OS
+- Future CRM and inventory applications, subject to product validation and development
+- AI tools for business automation (planned concepts only): /ai-tools
+  - AI Lead Recovery / Receptionist: missed-enquiry and follow-up workflow concept
+  - AI Tender Intelligence: tender discovery and document-review workflow concept
+  - AI Compliance / ISO OS: compliance evidence and audit-preparation workflow concept
+- Overall roadmap: /roadmap
+
+The products listed as planned concepts are not represented as currently available. Features, pricing and release dates may change.
+
+## Contact
+- Phone / WhatsApp: +91 6362638317
+- Email: beeyonixtech@gmail.com
+- Contact page: /contact
