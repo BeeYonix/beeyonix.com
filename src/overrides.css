@@ -289,3 +289,60 @@
 
 /* Visible recovery state: prevents an empty white screen after a render-time React failure. */
 .app-error-screen{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(70% 80% at 80% 10%,rgba(255,223,0,.12),transparent 65%),#080e18;color:#f6f7f9;font-family:var(--font-body,Inter,Arial,sans-serif)}.app-error-card{width:min(620px,100%);padding:clamp(26px,5vw,48px);border:1px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(17,24,35,.94);box-shadow:0 28px 85px -45px #000}.app-error-mark{font-weight:900;font-size:2rem;letter-spacing:-.1em;color:#fff}.app-error-mark span{color:#ffdf00}.app-error-eyebrow{margin:22px 0 10px;color:#ffdf00;font-size:.68rem;font-weight:800;letter-spacing:.17em}.app-error-card h1{margin:0;font-size:clamp(1.8rem,5vw,2.5rem);letter-spacing:-.04em}.app-error-card>p:not(.app-error-eyebrow){color:#c1c9d6;line-height:1.7}.app-error-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.app-error-actions button,.app-error-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.app-error-actions button{background:#ffdf00;color:#17191f;border-color:#ffdf00}.app-error-actions a{color:#fff}.app-error-card small{display:block;margin-top:22px;color:#97a4b8;line-height:1.6}
+
+
+/* Trustpilot review invitation */
+.trustpilot-invite {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 76px) 0;
+  background: #10151d;
+  color: #f7f8fa;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.trustpilot-invite-inner {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.trustpilot-eyebrow {
+  margin: 0 0 14px;
+  color: #ffdf00;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.trustpilot-invite h2 {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.trustpilot-description {
+  max-width: 650px;
+  margin: 0 auto 26px;
+  color: #c6cbd3;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.trustpilot-invite .trustpilot-widget {
+  width: 100%;
+  min-height: 52px;
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .trustpilot-invite {
+    padding: 42px 0;
+  }
+
+  .trustpilot-description {
+    font-size: 0.92rem;
+  }
+}
