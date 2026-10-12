@@ -65,7 +65,12 @@ function Header({openEnquiry}) {
   useEffect(()=>{document.body.classList.toggle('menu-open',menuOpen);return()=>document.body.classList.remove('menu-open');},[menuOpen]);
   return <>
     <a className="skip" href="#main">Skip to main content</a>
-    <button className="pf-trigger" type="button" onClick={openEnquiry}>Talk to Our<br/>Experts</button>
+  
+    
+  {/*   <button className="pf-trigger" type="button" onClick={openEnquiry}>Talk to Our<br/>Experts</button> */}
+   
+    
+    
     <header className="hdr" id="hdr"><div className="shell hdr-in"><BeeLogo/>
       <nav className="nav" aria-label="Primary navigation"><NavLink to="/">Home</NavLink><NavLink to="/about">About Us</NavLink>
         <div className={`nav-drop ${dropOpen?'open':''}`} onMouseEnter={()=>setDropOpen(true)} onMouseLeave={()=>setDropOpen(false)}><button type="button" aria-expanded={dropOpen} onClick={()=>setDropOpen(v=>!v)}>Services <ChevronDown size={14}/></button><div className="drop">{services.map(s=><Link key={s.slug} to={s.slug}><strong>{s.title}</strong><em>{s.desc}</em></Link>)}</div></div>
