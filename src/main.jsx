@@ -315,7 +315,7 @@ function ResourceHero({variant,current,eyebrow,title,highlight,text,openEnquiry,
 
 <img
   className="hero-image"
-  src="/assets/images/hero-image.jpg"
+  src="public/assets/images/hero-image.png"
   alt="BeeYonix digital solutions and technology"
 />
       
