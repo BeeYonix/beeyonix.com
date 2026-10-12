@@ -309,7 +309,16 @@ function ResourceHeroVisual({ variant }) {
 function ResourceHero({variant,current,eyebrow,title,highlight,text,openEnquiry,primaryLabel='Talk to Our Experts',secondaryLabel='Explore Services',secondaryTo='/services',points=[]}) {
   return <>
     <section className="resource-hero" aria-labelledby={`resource-title-${variant}`}>
-      <video className="resource-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>
+      
+      {/* <video className="resource-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>
+      */}
+
+<img
+  className="hero-image"
+  src="/assets/images/hero-image.jpg"
+  alt="BeeYonix digital solutions and technology"
+/>
+      
       <div className="resource-hero-shade" aria-hidden="true"/><div className="resource-hero-gridlines" aria-hidden="true"/>
       <div className="shell resource-hero-inner">
         <div className="resource-hero-copy rv">
