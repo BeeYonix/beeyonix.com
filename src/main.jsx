@@ -77,6 +77,74 @@ function QuickRail() { return <nav className="quick-rail" aria-label="Quick cont
 
 function EnquiryModal({open,close}) { useEffect(()=>{document.body.classList.toggle('pf-open',open);return()=>document.body.classList.remove('pf-open');},[open]);useEffect(()=>{if(!open)return;const f=e=>e.key==='Escape'&&close();window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f);},[open,close]);if(!open)return null;return <div className="pf-overlay open" role="dialog" aria-modal="true" aria-label="Talk to our experts" onMouseDown={e=>e.target===e.currentTarget&&close()}><div className="pf-modal"><button className="pf-close" onClick={close} type="button" aria-label="Close enquiry form"><X size={18}/></button><div className="pf-head"><h3>Talk to Our Experts</h3></div><ContactForm compact/></div></div>; }
 
+function TrustpilotReviewInvite() {
+  const widgetRef = React.useRef(null);
+
+  useEffect(() => {
+    const widget = widgetRef.current;
+    if (!widget) return;
+
+    const initialise = () => {
+      if (window.Trustpilot) {
+        window.Trustpilot.loadFromElement(widget, true);
+      }
+    };
+
+    const script = document.querySelector(
+      'script[src*="trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"]'
+    );
+
+    if (window.Trustpilot) {
+      initialise();
+    } else if (script) {
+      script.addEventListener('load', initialise);
+    }
+
+    return () => {
+      if (script) {
+        script.removeEventListener('load', initialise);
+      }
+    };
+  }, []);
+
+  return (
+    <section className="trustpilot-invite">
+      <div className="shell trustpilot-invite-inner">
+        <p className="trustpilot-eyebrow">
+          YOUR EXPERIENCE MATTERS
+        </p>
+
+        <h2>Worked with BeeYonix?</h2>
+
+        <p className="trustpilot-description">
+          Your feedback helps us improve and helps other businesses
+          make informed decisions. Share your honest experience with
+          BeeYonix on Trustpilot.
+        </p>
+
+        <div
+          ref={widgetRef}
+          className="trustpilot-widget"
+          data-locale="en-US"
+          data-template-id="56278e9abfbbba0bdcd568bc"
+          data-businessunit-id="6acd16a4eb5b17997e5eb3e5"
+          data-style-height="52px"
+          data-style-width="100%"
+          data-token="c60e6e7d-bf85-4c64-94d3-66a892781c8d"
+        >
+          <a
+            href="https://www.trustpilot.com/review/beeyonix.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Trustpilot
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   const loc=useLocation(),[modalOpen,setModalOpen]=useState(false);
   const openEnquiry=React.useCallback(()=>setModalOpen(true),[]), closeModal=React.useCallback(()=>setModalOpen(false),[]);
