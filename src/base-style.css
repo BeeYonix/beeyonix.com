@@ -153,7 +153,11 @@ p{margin:0}
 .nav-drop > button svg{transition:transform .3s var(--ease)}
 .nav-drop.open > button svg{transform:rotate(180deg)}
 .drop{
-  position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;width:314px;
+  position:absolute;
+  top:calc(100% + 12px);
+  left:0;
+  translate:0 0;
+  width:314px;
   background:#fff;
   border:1px solid var(--line);border-radius:16px;padding:9px;
   box-shadow:0 30px 70px -30px rgba(15,34,68,.3);
