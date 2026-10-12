@@ -35,7 +35,27 @@ const toolIdeas = [
 function Eyebrow({children, light=false}) { return <div className={`eyebrow ${light?'light':''}`}><span className="eyebrow-dot"/>{children}</div>; }
 function Reveal({children,className=''}) { return <div className={`rv ${className}`}>{children}</div>; }
 function SectionIntro({eyebrow,title,text,center=false}) { return <div className={`section-intro ${center?'center':''}`}><Eyebrow>{eyebrow}</Eyebrow><h2 className="sec-head">{title}</h2>{text&&<p className="lead">{text}</p>}</div>; }
-function BeeLogo() { return <Link className="brand" to="/" aria-label="BeeYonix home"><img className="brand-mark-full" src="/assets/images/beeyonix-logo-transparent.png" width="350" height="240" alt="BeeYonix"/></Link>; }
+function BeeLogo({ footer = false }) {
+  return (
+    <Link
+      className={`brand${footer ? " footer-brand" : ""}`}
+      to="/"
+      aria-label="BeeYonix home"
+    >
+      <img
+        className="brand-mark-full"
+        src={
+          footer
+            ? "/assets/images/white-yellow.png"
+            : "/assets/images/beeyonix-logo-transparent.png"
+        }
+        width="350"
+        height="165"
+        alt="BeeYonix"
+      />
+    </Link>
+  );
+}
 function NavLink({to,children}) { const loc=useLocation(); return <Link className={loc.pathname===to?'on':''} to={to}>{children}</Link>; }
 
 function Header({openEnquiry}) {
