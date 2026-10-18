@@ -8,14 +8,14 @@
 export const CHAT_KNOWLEDGE_BASE = [
   {
     question: 'What services does BeeYonix offer?',
-    
+    featured: true,
     priority: 4,
     keywords: ['service', 'services', 'all services', 'list services', 'service list', 'what services', 'what do you do', 'what do you offer', 'offerings', 'your services'],
     answer: `BeeYonix offers these services:\n• [Custom Applications](/custom-apps): business applications, portals, dashboards and workflow tools.\n• [Website Design & Development](/websites): responsive business and company websites.\n• [Low-Code Websites](/low-code-websites): WordPress and Shopify builds and customisation.\n• [Maintenance & Optimisation](/maintenance-websites): updates, fixes and landing pages.\n• [Hosting & Deployment](/hosting): launch configuration, domains, DNS and production checks.\n• [AI Tools](/ai-tools): planned product concepts, not yet available for purchase.\nSee the [Services overview](/services) for more.`
   },
   {
     question: 'Who is Shubhang Gangolli?',
-    featured: true,
+    
     priority: 5,
     keywords: ['shubhang', 'shubhang gangolli', 'who is shubhang', 'who is shubhang gangolli', 'founder', 'founder of beeyonix', 'who founded beeyonix', 'beeyonix founder', 'owner of beeyonix'],
     answer: `Shubhang Gangolli is the Founder of BeeYonix. 😎\n[Find more: About Us](/about)`
