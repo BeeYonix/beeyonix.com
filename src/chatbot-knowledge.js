@@ -15,14 +15,12 @@ export const CHAT_KNOWLEDGE_BASE = [
   },
   {
     question: 'Who is Shubhang Gangolli?',
-    
     priority: 5,
     keywords: ['shubhang', 'shubhang gangolli', 'who is shubhang', 'who is shubhang gangolli', 'founder', 'founder of beeyonix', 'who founded beeyonix', 'beeyonix founder', 'owner of beeyonix'],
     answer: `Shubhang Gangolli is the Founder of BeeYonix. 😎\n[Find more: About Us](/about)`
   },
    {
     question: 'Who is Sudharm Magavi?',
-    
     priority: 5,
     keywords: ['sudharm', 'sudharm magavi', 'who is sudhar,', 'who is sudharm magavi', 'co-founder', 'co-founder of beeyonix', 'who co-founded beeyonix', 'beeyonix co-founder', 'co-founder of beeyonix'],
     answer: `Sudharm Magavi is the Co-Founder of BeeYonix. 😎\n[Find more: About Us](/about)`
