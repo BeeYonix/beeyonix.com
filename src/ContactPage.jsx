@@ -9,7 +9,7 @@ import './contact-page.css';
 
 const PHONE = '6362638317';
 const PHONE_INTL = '+916362638317';
-const EMAIL = 'beeyonixtech@gmail.com';
+const EMAIL = 'contact@beeyonix.com';
 const WHATSAPP_URL = `https://wa.me/91${PHONE}`;
 const LINKEDIN_URL = 'https://www.linkedin.com/company/beeyonix';
 const INSTAGRAM_URL = 'https://www.instagram.com/bee.yonix?dlrf=MWczaGY5MGxscWRocQ==';
@@ -215,7 +215,7 @@ function ContactPage({ openEnquiry }) {
       <div className="shell bx-contact-bottom-inner rv">
         <div className="eyebrow light"><span className="eyebrow-dot"/>A SIMPLE PLACE TO START</div>
         <h2>Have a custom software or website idea?</h2>
-        <p>Contact BeeYonix to discuss custom application development, website design and development, WordPress or Shopify work, maintenance and deployment—or an early idea you're still shaping.</p>
+        <p>Contact BeeYonix to discuss custom application development, website design and development, WordPress or Shopify work, maintenance and deployment, or an early idea you're still shaping.</p>
         <div className="bx-contact-bottom-actions">
           <a href={`mailto:${EMAIL}`} className="btn btn-primary">Email BeeYonix <ArrowUpRight size={16}/></a>
           <a href={WHATSAPP_URL} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <MessageCircle size={16}/></a>

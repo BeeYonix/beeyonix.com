@@ -200,13 +200,13 @@ export default function AiToolsPage({ openEnquiry }) {
             <nav className="ait-breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><span aria-current="page">AI Tools</span></nav>
             <Eyebrow light>BEEYONIX LABS · STAGE 2 ROADMAP</Eyebrow>
             <h1 id="ait-hero-title">AI tools for business automation, <span>built around real work.</span></h1>
-            <p className="ait-hero-sub">BeeYonix is shaping practical AI product concepts for missed enquiries, tender research and compliance workflows—starting with real business problems, not technology for its own sake.</p>
+            <p className="ait-hero-sub">BeeYonix is shaping practical AI product concepts for missed enquiries, tender research and compliance workflows, starting with real business problems rather than technology for its own sake.</p>
             <div className="ait-hero-actions">
               <a className="btn btn-primary" href="#planned-products">Explore planned AI tools <ArrowRight size={17} /></a>
               <button className="btn btn-ghost" type="button" onClick={openEnquiry}>Discuss a use case <ArrowUpRight size={17} /></button>
             </div>
             <div className="ait-hero-points"><span><Check size={14} /> Problem-first thinking</span><span><Check size={14} /> Human review considered</span><span><Check size={14} /> Roadmap stated clearly</span></div>
-            <div className="ait-hero-note"><Clock3 size={16} /><p><b>Currently in planning</b><span>These are concepts under evaluation—not live products. Features, pricing and release dates are not final.</span></p></div>
+            <div className="ait-hero-note"><Clock3 size={16} /><p><b>Currently in planning</b><span>These are concepts under evaluation, not live products. Features, pricing and release dates are not final.</span></p></div>
           </div>
           <div className="ait-hero-visual"><ProductNetwork /></div>
         </div>
@@ -234,14 +234,14 @@ export default function AiToolsPage({ openEnquiry }) {
 
       <section className="sec ait-process-section">
         <div className="shell">
-          <div className="ait-section-head rv"><div><Eyebrow>FROM IDEA TO PRODUCT</Eyebrow><h2 className="sec-head">A deliberate path from use case to useful software.</h2></div><p className="lead">The roadmap should progress through validation and testing—not jump straight from an idea to a launch promise.</p></div>
+          <div className="ait-section-head rv"><div><Eyebrow>FROM IDEA TO PRODUCT</Eyebrow><h2 className="sec-head">A deliberate path from use case to useful software.</h2></div><p className="lead">The roadmap should progress through validation and testing rather than jumping straight from an idea to a launch promise.</p></div>
           <div className="ait-process-grid">{processSteps.map((step, index) => <div className="ait-process-step rv" key={step.no}><div className="ait-process-no">{step.no}</div><div className="ait-process-rule"><span /><i /></div><h3>{step.title}</h3><p>{step.copy}</p>{index < processSteps.length - 1 && <ArrowRight className="ait-process-arrow" size={18} />}</div>)}</div>
         </div>
       </section>
 
       <section className="sec ait-future-section">
         <div className="shell ait-future-grid">
-          <div className="rv"><Eyebrow>FUTURE AREAS TO EVALUATE</Eyebrow><h2 className="sec-head">A wider automation horizon—when the need is clear.</h2><p className="lead">Other ideas recorded for future evaluation may include workflow agents, single- and multi-agent systems, WhatsApp automation, AI video generation, repetitive-task automation and social-content workflows.</p><Link className="ait-inline-link" to="/roadmap">View the full product roadmap <ArrowRight size={16} /></Link></div>
+          <div className="rv"><Eyebrow>FUTURE AREAS TO EVALUATE</Eyebrow><h2 className="sec-head">A wider automation horizon, when the need is clear.</h2><p className="lead">Other ideas recorded for future evaluation may include workflow agents, single- and multi-agent systems, WhatsApp automation, AI video generation, repetitive-task automation and social-content workflows.</p><Link className="ait-inline-link" to="/roadmap">View the full product roadmap <ArrowRight size={16} /></Link></div>
           <div className="ait-future-matrix rv"><div><Workflow size={18} /><span><b>Workflow agents</b><small>Task orchestration concepts</small></span><em>Exploring</em></div><div><MessageCircle size={18} /><span><b>WhatsApp automation</b><small>Conversation workflows</small></span><em>Exploring</em></div><div><Sparkles size={18} /><span><b>AI content workflows</b><small>Video and social concepts</small></span><em>Exploring</em></div><div><CalendarClock size={18} /><span><b>Repetitive task automation</b><small>Recurring work patterns</small></span><em>Exploring</em></div></div>
         </div>
       </section>

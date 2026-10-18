@@ -1,4 +1,4 @@
-/* BeeYonix AI Tools page — scoped styles; does not alter shared page templates. */
+/* BeeYonix AI Tools page - scoped styles; does not alter shared page templates. */
 .ait-page{--ait-gold:#ffdf00;--ait-gold-deep:#d7ac00;--ait-ink:#080d15;--ait-panel:#101925;--ait-muted:#9da9bb;--ait-border:rgba(22,29,39,.11);overflow:clip}
 .ait-page .eyebrow{margin-bottom:14px;color:#786000}
 .ait-page .eyebrow.light{color:#ffdf00}

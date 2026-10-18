@@ -10,7 +10,7 @@ import {
 import './about-page.css';
 
 const PHONE = '6362638317';
-const EMAIL = 'beeyonixtech@gmail.com';
+const EMAIL = 'contact@beeyonix.com';
 const PHONE_HREF = 'tel:+916362638317';
 const WHATSAPP_URL = 'https://wa.me/916362638317';
 const LINKEDIN_URL = 'https://www.linkedin.com/company/beeyonix';
@@ -22,7 +22,7 @@ const capabilityItems = [
 ];
 
 const principles = [
-  { icon: Search, title: 'Business-first discovery', text: 'We begin by understanding the people, process and problem—not by pushing a preselected tool.' },
+  { icon: Search, title: 'Business-first discovery', text: 'We begin by understanding the people, process and problem, not by pushing a preselected tool.' },
   { icon: Network, title: 'Connected thinking', text: 'Design, application logic, integrations and deployment are considered as parts of one solution.' },
   { icon: Target, title: 'Purposeful design', text: 'Each page, screen and interaction should make a task clearer or help someone move forward.' },
   { icon: ClipboardCheck, title: 'Honest scope', text: 'Requirements, assumptions, inclusions and open questions should be visible before delivery begins.' },
@@ -36,7 +36,7 @@ function HeadsetIcon(props) {
 
 const reasons = [
   { icon: Compass, title: 'We understand before we build', text: 'A useful solution starts with your goals, constraints and real-world workflow.' },
-  { icon: Code2, title: 'Made around your requirements', text: 'Custom software and websites should fit the business—not force the business into a template.' },
+  { icon: Code2, title: 'Made around your requirements', text: 'Custom software and websites should fit the business instead of forcing the business into a template.' },
   { icon: Gauge, title: 'Clarity over complexity', text: 'We focus on understandable interfaces, sensible scope and maintainable implementation.' },
   { icon: Workflow, title: 'A joined-up approach', text: 'Design, development and launch planning are considered together from the start.' },
   { icon: ShieldCheck, title: 'Transparent communication', text: 'You should know what is being built, why it matters and what decisions remain.' },
@@ -188,7 +188,7 @@ export default function AboutPage({ openEnquiry }) {
           <Breadcrumb />
           <Eyebrow light>THE BEEYONIX STORY</Eyebrow>
           <h1>We start with the business. <em>Then build what comes next.</em></h1>
-          <p className="ab-hero-sub">BeeYonix designs and develops custom applications and websites around real business requirements—with a longer-term plan to create practical AI tools of our own.</p>
+          <p className="ab-hero-sub">BeeYonix designs and develops custom applications and websites around real business requirements, with a longer-term plan to create practical AI tools of our own.</p>
           <div className="ab-hero-actions"><Link className="ab-btn ab-btn-primary" to="/services">Explore our services <ArrowRight size={17}/></Link><button type="button" className="ab-btn ab-btn-ghost" onClick={openEnquiry}>Talk to our experts <ArrowUpRight size={16}/></button></div>
           <div className="ab-hero-proof"><span><Check size={14}/> Business-first thinking</span><span><Check size={14}/> Clear scope</span><span><Check size={14}/> Built in phases</span></div>
         </div>
@@ -204,7 +204,7 @@ export default function AboutPage({ openEnquiry }) {
 
     <section className="ab-section" id="about-beeyonix">
       <div className="shell ab-intro-grid">
-        <div className="rv"><Eyebrow>ABOUT BEEYONIX</Eyebrow><h2 className="ab-section-title">Technology should solve a problem—not create another one.</h2><p className="ab-lead">BeeYonix brings client-focused design and development together with a longer-term plan to create in-house software and AI tools.</p><p className="ab-body-copy">The first stage focuses on delivering practical digital solutions for clients: custom applications, company websites, low-code builds, maintenance and deployment support. The next stage is about using what we learn to shape our own product ecosystem—one useful problem at a time.</p>
+        <div className="rv"><Eyebrow>ABOUT BEEYONIX</Eyebrow><h2 className="ab-section-title">Technology should solve a problem, not create another one.</h2><p className="ab-lead">BeeYonix brings client-focused design and development together with a longer-term plan to create in-house software and AI tools.</p><p className="ab-body-copy">The first stage focuses on delivering practical digital solutions for clients: custom applications, company websites, low-code builds, maintenance and deployment support. The next stage is about using what we learn to shape our own product ecosystem, one useful problem at a time.</p>
           <ul className="ab-check-list"><li><span><Check size={14}/></span> Solutions shaped around the requirement</li><li><span><Check size={14}/></span> A clear, collaborative delivery process</li><li><span><Check size={14}/></span> A realistic path from first release to future improvements</li><li><span><Check size={14}/></span> Honest distinction between current services and planned products</li></ul>
           <Link to="/work" className="ab-text-link">See how we work <ArrowRight size={16}/></Link>
         </div>
@@ -240,7 +240,7 @@ export default function AboutPage({ openEnquiry }) {
     <section className="ab-section" id="the-bee-concept">
       <div className="shell ab-brand-story">
         <div className="ab-honey-visual rv" aria-hidden="true"><div className="ab-honey-grid">{Array.from({length:19},(_,index)=><span key={index} className={`hex hex-${index+1}`}/>)}</div><div className="ab-honey-center"><img src="/assets/images/beeyonix-mark.png" alt=""/><span>FOCUS · CONNECTION · PROGRESS</span></div><div className="ab-honey-orbit"/></div>
-        <div className="rv"><Eyebrow>THE IDEA BEHIND THE NAME</Eyebrow><h2 className="ab-section-title">A little like a bee: purposeful, connected, always building.</h2><p className="ab-lead">The BeeYonix name draws inspiration from the honey bee—a symbol of focus, coordinated effort and steady progress.</p><p className="ab-body-copy">That idea shapes the brand and how we approach digital work. Every part of a solution should have a purpose. The pieces should work together. And the result should give a business a useful foundation to build on.</p><div className="ab-brand-pill-row"><span><Target size={15}/> Purpose</span><span><Network size={15}/> Connection</span><span><Rocket size={15}/> Progress</span></div></div>
+        <div className="rv"><Eyebrow>THE IDEA BEHIND THE NAME</Eyebrow><h2 className="ab-section-title">A little like a bee: purposeful, connected, always building.</h2><p className="ab-lead">The BeeYonix name draws inspiration from the honey bee, a symbol of focus, coordinated effort and steady progress.</p><p className="ab-body-copy">That idea shapes the brand and how we approach digital work. Every part of a solution should have a purpose. The pieces should work together. And the result should give a business a useful foundation to build on.</p><div className="ab-brand-pill-row"><span><Target size={15}/> Purpose</span><span><Network size={15}/> Connection</span><span><Rocket size={15}/> Progress</span></div></div>
       </div>
     </section>
 
@@ -251,7 +251,7 @@ export default function AboutPage({ openEnquiry }) {
           <article className="ab-stage-card current rv"><div className="ab-stage-top"><span>STAGE 01</span><span className="ab-status"><i/> Current focus</span></div><h3>Client services & delivery</h3><p>Deliver useful digital solutions, establish a repeatable process and learn from real requirements.</p><div className="ab-stage-tags"><span>Custom applications</span><span>Website design & development</span><span>WordPress & Shopify</span><span>Maintenance</span><span>Hosting & deployment</span></div><Link to="/services" className="ab-text-link">Explore Stage 1 services <ArrowRight size={15}/></Link></article>
           <article className="ab-stage-card planned rv"><div className="ab-stage-top"><span>STAGE 02</span><span className="ab-status planned-status"><i/> Planned</span></div><h3>In-house software & AI tools</h3><p>Explore focused products based on recurring business problems, beginning with these high-priority concepts.</p><div className="ab-product-ideas">{productIdeas.map((item,index)=>{const Icon=item.icon;return <div key={item.title}><span className="ab-product-idea-icon"><Icon size={17}/></span><div><b>{item.title}</b><small>{item.text}</small></div><span className="ab-plan-badge">Planned</span></div>;})}</div><Link to="/roadmap" className="ab-text-link">View the product roadmap <ArrowRight size={15}/></Link></article>
         </div>
-        <blockquote className="ab-direction-quote rv"><span aria-hidden="true">“</span><p>Our ambition is to make technology useful now while creating the foundations for what comes next—one clear requirement, one thoughtful build, one stage at a time.</p></blockquote>
+        <blockquote className="ab-direction-quote rv"><span aria-hidden="true">“</span><p>Our ambition is to make technology useful now while creating the foundations for what comes next, one clear requirement, one thoughtful build and one stage at a time.</p></blockquote>
       </div>
     </section>
 

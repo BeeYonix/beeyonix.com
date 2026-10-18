@@ -17,7 +17,7 @@
 .mist{background:#fffdf5}
 .shell{max-width:var(--shell)}
 
-/* Shared header — preserving the source site's compact navigation pattern */
+/* Shared header - preserving the source site's compact navigation pattern */
 .hdr{background:rgba(255,255,255,.94);border-bottom:1px solid rgba(17,21,29,.06);backdrop-filter:blur(18px)}
 .hdr.stuck{box-shadow:0 12px 40px -22px rgba(15,18,25,.25)}
 .hdr-in{height:100px;gap:clamp(12px,1.8vw,26px)}
@@ -126,7 +126,7 @@
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-line>span{transform:none;animation:none}.network-flow,.network-ring,.hero-floating-badge,.service-illus-icon{animation:none}.bx-hero-video{display:none}}
 
 /* ============================================================
-   HOMEPAGE HERO — source-site composition, BeeYonix visual identity
+   HOMEPAGE HERO - source-site composition, BeeYonix visual identity
    The homepage uses the same full-bleed moving dashboard backdrop,
    high-contrast copy/CTA block and capability hub composition as the
    supplied AiVORA source, redesigned in black and honey yellow.
@@ -344,5 +344,444 @@
 
   .trustpilot-description {
     font-size: 0.92rem;
+  }
+}
+
+
+/* ============================================================
+   HERO / FIXED HEADER CONSISTENCY PATCH
+   All page heroes share the same content start below the fixed
+   100px desktop / 78px mobile header. Page-specific layouts,
+   artwork and content remain intact.
+   ============================================================ */
+:root {
+  --bx-header-height: 100px;
+  --bx-hero-top-space: 132px;
+  --bx-hero-min-height: 620px;
+}
+.home-hero,.ab-hero,.sxp-hero,.ait-hero,.bx-contact-hero,.phero {
+  box-sizing: border-box;
+  padding-top: var(--bx-hero-top-space) !important;
+  min-height: var(--bx-hero-min-height);
+  scroll-margin-top: calc(var(--bx-header-height) + 16px);
+}
+.home-hero { padding-bottom: 48px !important; }
+.ab-hero { padding-bottom: 0 !important; }
+.ab-hero-grid { min-height: 430px !important; padding-bottom: 30px !important; }
+.sxp-hero { padding-bottom: 0 !important; }
+.sxp-hero-inner { min-height: 430px !important; padding-bottom: 30px !important; }
+.ait-hero { padding-bottom: 48px !important; }
+.bx-contact-hero { padding-bottom: 48px !important; }
+.phero { padding-bottom: 56px !important; }
+.home-hero-copy,.ab-hero-copy,.sxp-hero-copy,.ait-hero-copy,.bx-contact-hero-copy,.phero-grid > .rv:not(:has(.phero-viz)) { min-width: 0; }
+.home-hero-line { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 1080px) {
+  :root { --bx-header-height: 78px; --bx-hero-top-space: 112px; --bx-hero-min-height: 0px; }
+  .home-hero,.ab-hero,.sxp-hero,.ait-hero,.bx-contact-hero,.phero { min-height: 0 !important; padding-top: var(--bx-hero-top-space) !important; padding-bottom: 42px !important; }
+  .ab-hero-grid,.sxp-hero-inner { min-height: 0 !important; padding-bottom: 28px !important; }
+}
+@media (max-width: 680px) {
+  :root { --bx-header-height: 78px; --bx-hero-top-space: 100px; }
+  .home-hero,.ab-hero,.sxp-hero,.ait-hero,.bx-contact-hero,.phero { padding-top: var(--bx-hero-top-space) !important; padding-bottom: 34px !important; }
+  .home-hero-line { white-space: normal !important; }
+}
+
+
+/* Left-side contact rail: match the five requested BeeYonix contact channels. */
+.quick-rail {
+  overflow: visible !important;
+}
+.quick-rail a {
+  position: relative;
+  isolation: isolate;
+}
+.quick-rail a:first-child { border-top-right-radius: 12px; }
+.quick-rail a:last-child { border-bottom-right-radius: 12px; }
+.quick-rail a::after {
+  content: attr(data-label);
+  position: absolute;
+  z-index: 3;
+  left: calc(100% + 9px);
+  top: 50%;
+  transform: translate(-4px, -50%);
+  padding: 8px 11px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: #080e18;
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(0,0,0,.72);
+  font: 650 .76rem/1.1 Inter, ui-sans-serif, system-ui, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.quick-rail a:hover::after,
+.quick-rail a:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+.quick-rail .rail-whatsapp:hover { background: #25D366 !important; color: #fff !important; }
+.quick-rail .rail-phone:hover,
+.quick-rail .rail-mail:hover { background: #f3cf00 !important; color: #141820 !important; }
+.quick-rail .rail-instagram:hover {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%) !important;
+  color: #fff !important;
+}
+.quick-rail .rail-linkedin:hover { background: #0A66C2 !important; color: #fff !important; }
+.quick-rail a:focus-visible { outline: 2px solid #ffdf00; outline-offset: 2px; }
+
+/* ============================================================
+   LIGHT THEME: shared project CTA ("LET'S BUILD IT RIGHT")
+   Keep the brand-gold accents, but let this section visually
+   transition from the darker hero areas into the light page surface.
+   ============================================================ */
+.bx-cta {
+  color: #19212c !important;
+  background-color: #fffdf6 !important;
+  background-image: linear-gradient(112deg, #fffdf7 0%, #ffffff 52%, #fff8d8 100%) !important;
+  border-top: 1px solid rgba(35, 40, 48, .08);
+  border-bottom: 1px solid rgba(35, 40, 48, .08);
+}
+.bx-cta::before {
+  border-color: rgba(178, 139, 0, .19) !important;
+  box-shadow: 0 0 0 45px rgba(206, 169, 0, .035), 0 0 0 95px rgba(206, 169, 0, .024) !important;
+  pointer-events: none;
+}
+.bx-cta .eyebrow.light {
+  color: #816100 !important;
+}
+.bx-cta .eyebrow-dot {
+  background: #e7c400;
+  box-shadow: 0 0 0 4px rgba(231, 196, 0, .17);
+}
+.bx-cta h2 {
+  color: #171d26 !important;
+}
+.bx-cta p {
+  color: #515a66 !important;
+}
+.bx-cta .btn-light {
+  position: relative;
+  z-index: 2;
+  color: #171b22 !important;
+  background: #ffdf00 !important;
+  border: 1px solid #edc900 !important;
+  box-shadow: 0 12px 28px -15px rgba(155, 121, 0, .42);
+}
+.bx-cta .btn-light:hover {
+  background: #ffd000 !important;
+  border-color: #dcb700 !important;
+  box-shadow: 0 16px 32px -16px rgba(155, 121, 0, .46);
+}
+.bx-cta .cta-orbit {
+  border-color: rgba(160, 124, 0, .17);
+}
+.bx-cta .cta-orbit span {
+  background: #e6c300;
+  box-shadow: 0 0 0 7px rgba(220, 187, 0, .10);
+}
+@media (max-width: 680px) {
+  .bx-cta {
+    padding-block: 42px;
+  }
+  .bx-cta .cta-orbit {
+    opacity: .3;
+  }
+  .bx-cta .btn-light {
+    margin-top: 4px;
+  }
+}
+
+
+/* ============================================================
+   CTA: light editorial treatment
+   Keep the trustpilot background independent from the CTA palette.
+   ============================================================ */
+.bx-cta {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(255, 221, 0, .13), transparent 35%),
+    linear-gradient(115deg, #fffdf7 0%, #fff9e7 56%, #ffffff 100%) !important;
+  color: #1b2029 !important;
+  border-top: 1px solid rgba(37, 42, 52, .08);
+  border-bottom: 1px solid rgba(37, 42, 52, .08);
+}
+.bx-cta h2 {
+  color: #171c24 !important;
+}
+.bx-cta p {
+  color: #5a606a !important;
+}
+.bx-cta:before {
+  border-color: rgba(191, 151, 0, .24) !important;
+  box-shadow: 0 0 0 45px rgba(219, 180, 0, .055), 0 0 0 95px rgba(219, 180, 0, .035) !important;
+}
+.bx-cta .cta-orbit {
+  border-color: rgba(173, 135, 0, .22);
+}
+.bx-cta .cta-orbit span {
+  box-shadow: 0 0 0 7px rgba(231, 190, 0, .12);
+}
+
+/* ============================================================
+   A CLEAR PROCESS: reveal a connected timeline as it enters view.
+   The existing .rv IntersectionObserver provides the scroll trigger.
+   ============================================================ */
+.bx-process-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #151a22;
+  color: #fff;
+}
+.bx-process-section > .shell {
+  position: relative;
+  z-index: 1;
+}
+.bx-process-section .process-grid.process-grid-reveal {
+  position: relative;
+}
+.bx-process-section .process-grid.process-grid-reveal::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 64px;
+  left: 4px;
+  right: 4px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: .95;
+  background: linear-gradient(90deg, #ffdf00 0%, rgba(255, 223, 0, .72) 55%, rgba(255, 223, 0, .18) 100%);
+  transition: transform 1.35s cubic-bezier(.2, .75, .25, 1);
+}
+.bx-process-section .process-grid.process-grid-reveal.in::before {
+  transform: scaleX(1);
+}
+.bx-process-section .process-step.rv {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity .72s ease, transform .72s cubic-bezier(.2, .75, .25, 1);
+}
+.bx-process-section .process-step.rv:nth-child(1) { transition-delay: .06s; }
+.bx-process-section .process-step.rv:nth-child(2) { transition-delay: .19s; }
+.bx-process-section .process-step.rv:nth-child(3) { transition-delay: .32s; }
+.bx-process-section .process-step.rv:nth-child(4) { transition-delay: .45s; }
+.bx-process-section .process-step.rv.in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.bx-process-section .process-number {
+  color: #626873;
+  transition: color .45s ease;
+}
+.bx-process-section .process-step.rv.in .process-number {
+  color: #ffdf00;
+}
+.bx-process-section .process-marker {
+  position: relative;
+  z-index: 1;
+}
+.bx-process-section .process-marker span {
+  position: relative;
+  z-index: 1;
+  transform: scale(.75);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+.bx-process-section .process-step.rv.in .process-marker span {
+  transform: scale(1);
+  box-shadow: 0 0 0 6px rgba(255, 220, 0, .16), 0 0 20px rgba(255, 220, 0, .2);
+}
+.bx-process-section .process-marker i {
+  opacity: 0;
+}
+.bx-process-section .process-step h3,
+.bx-process-section .process-step p {
+  transition: color .35s ease;
+}
+.bx-process-section .process-step.rv.in h3 {
+  color: #fff;
+}
+.bx-process-section .process-step p {
+  color: #c5c9d0;
+}
+@media (max-width: 900px) {
+  .bx-process-section .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+  .bx-process-section .process-grid.process-grid-reveal::before {
+    display: none;
+  }
+  .bx-process-section .process-marker i {
+    display: block;
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .7s ease;
+  }
+  .bx-process-section .process-step.rv.in .process-marker i {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 600px) {
+  .bx-process-section .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 27px;
+    margin-top: 32px;
+  }
+  .bx-process-section .process-number {
+    font-size: 1.9rem;
+  }
+  .bx-process-section .process-marker {
+    margin: 10px 0 14px;
+  }
+  .bx-process-section .process-marker i {
+    display: none;
+  }
+  .bx-process-section .process-step p {
+    max-width: 52ch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bx-process-section .process-grid.process-grid-reveal::before,
+  .bx-process-section .process-step.rv,
+  .bx-process-section .process-marker span,
+  .bx-process-section .process-marker i {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   Trustpilot review invitation: light ivory and white-gold finish.
+   Keep the generated office image bright; use a soft ivory overlay
+   for readable copy instead of the previous dark blue tint.
+   ============================================================ */
+.trustpilot-invite {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #fffdf7 !important;
+  background-image:
+    linear-gradient(90deg, rgba(255, 253, 247, .94) 0%, rgba(255, 252, 242, .86) 46%, rgba(255, 249, 231, .70) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 250, 232, .20) 100%),
+    url('/assets/images/trustpilot-bg.webp') !important;
+  background-position: center, center, center 54%;
+  background-size: cover, cover, cover;
+  background-repeat: no-repeat;
+  border-top: 1px solid rgba(183, 146, 18, .24);
+  border-bottom: 1px solid rgba(183, 146, 18, .18);
+  color: #242832 !important;
+}
+.trustpilot-invite::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(255, 215, 105, .16), transparent 40%),
+    linear-gradient(0deg, rgba(255, 253, 246, .08), rgba(255, 253, 246, .08));
+}
+.trustpilot-invite-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  padding: clamp(8px, 1.5vw, 20px) 18px;
+  text-shadow: none !important;
+}
+.trustpilot-eyebrow {
+  color: #987500 !important;
+  text-shadow: none !important;
+}
+.trustpilot-invite h2 {
+  color: #191e27 !important;
+  text-shadow: none !important;
+}
+.trustpilot-description {
+  color: #555b65 !important;
+  text-shadow: none !important;
+}
+.trustpilot-invite .trustpilot-widget {
+  position: relative;
+  z-index: 2;
+}
+.trustpilot-invite .trustpilot-widget > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid rgba(25, 30, 39, .12);
+  border-radius: 10px;
+  background: #fff;
+  color: #20242d;
+  box-shadow: 0 8px 24px rgba(80, 65, 22, .10);
+  text-decoration: none;
+}
+.trustpilot-invite .trustpilot-widget > a:hover {
+  border-color: rgba(168, 130, 0, .4);
+  box-shadow: 0 12px 28px rgba(80, 65, 22, .14);
+}
+@media (max-width: 760px) {
+  .trustpilot-invite {
+    background-position: center, center, 66% center;
+  }
+  .trustpilot-invite-inner {
+    padding-inline: 10px;
+  }
+}
+
+/* ============================================================
+   TRUSTPILOT PARALLAX TREATMENT
+   Keep the ivory/gold background artwork anchored to the viewport
+   while the review invitation copy moves naturally with the page.
+   ============================================================ */
+.trustpilot-invite {
+  background-attachment: scroll, scroll, fixed !important;
+}
+@media (max-width: 760px) {
+  /* Match the footer's mobile fallback for predictable touch scrolling. */
+  .trustpilot-invite {
+    background-attachment: scroll, scroll, scroll !important;
+  }
+}
+
+
+/* ============================================================
+   HOMEPAGE SERVICE INTRO
+   Center the eyebrow, heading and supporting copy as one unit.
+   Scoped only to the homepage Stage 1 service cards section.
+   ============================================================ */
+.bx-services-section .section-intro {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.bx-services-section .section-intro > .eyebrow {
+  justify-content: center;
+}
+
+.bx-services-section .section-intro > .sec-head {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.bx-services-section .section-intro > .lead {
+  max-width: 66ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  .bx-services-section .section-intro {
+    margin-bottom: 23px;
   }
 }

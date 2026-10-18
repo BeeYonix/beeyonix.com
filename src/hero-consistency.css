@@ -1,0 +1,60 @@
+/*
+ * BeeYonix shared hero typography
+ * One responsive H1 scale for all primary marketing landing-page heroes.
+ * Loaded last by main.jsx so legacy page-specific sizes cannot drift.
+ */
+:root {
+  --bx-hero-title-size: clamp(2.75rem, 3.65vw, 3.5rem);
+  --bx-hero-title-line-height: 1.08;
+  --bx-hero-title-tracking: -0.052em;
+}
+
+.home-hero h1,
+.ab-hero h1,
+.sxp-hero h1,
+.ait-hero h1,
+.bx-contact-hero h1,
+.resource-hero h1 {
+  font-size: var(--bx-hero-title-size) !important;
+  line-height: var(--bx-hero-title-line-height) !important;
+  letter-spacing: var(--bx-hero-title-tracking) !important;
+  font-weight: 800 !important;
+}
+
+/* The Resource hero should have the same desktop visual footprint as the
+   other primary landing heroes; tablet/mobile heights remain content-led. */
+@media (min-width: 1081px) {
+  .resource-hero {
+    min-height: 620px !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --bx-hero-title-size: clamp(2.35rem, 4.5vw, 3.05rem);
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --bx-hero-title-size: clamp(2rem, 7.6vw, 2.65rem);
+    --bx-hero-title-line-height: 1.1;
+    --bx-hero-title-tracking: -0.05em;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --bx-hero-title-size: clamp(1.9rem, 7.6vw, 2.15rem);
+  }
+}
+
+/* Long homepage/contact headline lines may wrap instead of being clipped
+   when the same title size reaches a narrower two-column layout. */
+.home-hero-line {
+  white-space: normal !important;
+  overflow-wrap: normal;
+}
+.home-hero-line > span {
+  white-space: normal;
+}

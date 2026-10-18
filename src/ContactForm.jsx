@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { trackContactInitiated } from './marketing.js';
 
 const PHONE = '6362638317';
-const EMAIL = 'beeyonixtech@gmail.com';
+const EMAIL = 'contact@beeyonix.com';
 const WA_URL = `https://wa.me/91${PHONE}`;
 const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY || '';
 const SERVICE_OPTIONS = ['Custom Application Development','Website Design & Development','WordPress / Shopify Website','Website Maintenance / Landing Page','Hosting & Deployment','AI Tools / Automation','Other'];

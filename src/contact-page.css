@@ -1,4 +1,4 @@
-/* BeeYonix Contact page — shares the home hero height, video, and motion language. */
+/* BeeYonix Contact page - shares the home hero height, video, and motion language. */
 .bx-contact-hero{min-height:580px;padding:95px 0 35px}
 .bx-contact-hero .bx-contact-hero-grid{grid-template-columns:minmax(0,1.13fr) minmax(0,.94fr);gap:clamp(24px,4vw,60px);align-items:center}
 .bx-contact-hero-copy{max-width:670px;padding:12px 0 15px}

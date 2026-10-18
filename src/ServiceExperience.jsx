@@ -15,11 +15,11 @@ const SERVICE_CONTENT = {
     description: 'Custom application development for business workflows, internal tools, portals and dashboards. BeeYonix helps scope, design and develop web applications around your requirements.',
     eyebrow: 'CUSTOM APPLICATION DEVELOPMENT',
     h1: 'Custom applications, shaped around the way your business works.',
-    intro: 'Build business software around your workflows—not the other way around. BeeYonix plans and develops custom web applications, internal tools, portals and dashboards around your users, data and operating needs.',
+    intro: 'Build business software around your workflows, not the other way around. BeeYonix plans and develops custom web applications, internal tools, portals and dashboards around your users, data and operating needs.',
     visualLabel: 'APPLICATION WORKSPACE', visualSub: 'Purpose-built · Connected · Maintainable',
     proof: ['Requirement-led scope', 'Responsive interfaces', 'Documented handover'],
     overviewTitle: 'When standard software does not fit, start with the process.',
-    overview: ['We begin with the work that needs to get done: who uses the system, what information they need, which steps take too long and where mistakes or duplication can happen.', 'From there, we can define a practical first release, map the screens and data, and plan integrations before development starts. The goal is a useful system with a clear scope—not complexity for its own sake.'],
+    overview: ['We begin with the work that needs to get done: who uses the system, what information they need, which steps take too long and where mistakes or duplication can happen.', 'From there, we can define a practical first release, map the screens and data, and plan integrations before development starts. The goal is a useful system with a clear scope, not complexity for its own sake.'],
     capabilitiesTitle: 'What custom application development can include',
     capabilitiesIntro: 'The right feature set depends on your use case. These are common building blocks for internal and customer-facing business applications.',
     features: [
@@ -67,12 +67,12 @@ const SERVICE_CONTENT = {
     title: 'Website Design & Development Services',
     description: 'Website design and development for businesses that need a clear brand presence, responsive pages, useful content structure and conversion-focused enquiry paths.',
     eyebrow: 'WEBSITE DESIGN & DEVELOPMENT',
-    h1: 'A business website that looks considered—and helps visitors take the next step.',
+    h1: 'A business website that looks considered and helps visitors take the next step.',
     intro: 'BeeYonix designs and develops business websites with purposeful visual direction, responsive layouts, accessible foundations and a clear journey from the first visit to the right action.',
     visualLabel: 'WEB EXPERIENCE', visualSub: 'Brand-led · Responsive · Action-focused',
     proof: ['Mobile-first layouts', 'Clear enquiry paths', 'Technical SEO foundations'],
     overviewTitle: 'A website should communicate clearly before it tries to impress.',
-    overview: ['A strong website helps people understand what you offer, who it is for and what they should do next. That starts with the page structure and content—not just the visual design.', 'We plan the sitemap, design the interface and develop responsive pages with considered calls to action. Technical SEO fundamentals, accessibility checks, forms and launch details are included in the agreed scope.'],
+    overview: ['A strong website helps people understand what you offer, who it is for and what they should do next. That starts with the page structure and content, not just the visual design.', 'We plan the sitemap, design the interface and develop responsive pages with considered calls to action. Technical SEO fundamentals, accessibility checks, forms and launch details are included in the agreed scope.'],
     capabilitiesTitle: 'Website design and development, end to end',
     capabilitiesIntro: 'Each project is shaped around the business, audience, content and conversion action. Common areas of work include:',
     features: [
@@ -125,7 +125,7 @@ const SERVICE_CONTENT = {
     visualLabel: 'EDITABLE WEBSITE SYSTEM', visualSub: 'Flexible sections · Familiar controls · Clear handover',
     proof: ['Content-management setup', 'Theme customisation', 'Editor handover'],
     overviewTitle: 'Make everyday updates easier without making the website look generic.',
-    overview: ['A content-management platform can make routine updates easier—but only when the theme, page structure and editing controls are planned thoughtfully.', 'We can work with a suitable existing theme or help set up a new build. The priority is to keep the public-facing experience consistent while making agreed content areas manageable for your team.'],
+    overview: ['A content-management platform can make routine updates easier, but only when the theme, page structure and editing controls are planned thoughtfully.', 'We can work with a suitable existing theme or help set up a new build. The priority is to keep the public-facing experience consistent while making agreed content areas manageable for your team.'],
     capabilitiesTitle: 'WordPress and Shopify website services',
     capabilitiesIntro: 'The best fit depends on what you publish or sell, who will manage the site and which platform features you need.',
     features: [
@@ -174,11 +174,11 @@ const SERVICE_CONTENT = {
     description: 'Website maintenance, content updates, bug fixes, performance checks and landing page development to keep business websites useful after launch.',
     eyebrow: 'MAINTENANCE · UPDATES · LANDING PAGES',
     h1: 'Keep your website current, useful and ready for the next campaign.',
-    intro: 'A website needs attention after launch. BeeYonix can help with planned updates, content changes, bug fixes, landing pages and practical improvements—with work prioritised around your requirements.',
+    intro: 'A website needs attention after launch. BeeYonix can help with planned updates, content changes, bug fixes, landing pages and practical improvements, with work prioritised around your requirements.',
     visualLabel: 'CONTINUOUS IMPROVEMENT', visualSub: 'Review · Update · Validate',
     proof: ['Scoped change requests', 'Pre-release checks', 'Campaign page support'],
     overviewTitle: 'Useful websites improve through small, well-managed changes.',
-    overview: ['Content changes, new offers, evolving services and technical issues can make an otherwise good website feel out of date. Having a clear list of priorities helps the right changes happen in the right order.', 'We can work on a defined task or discuss ongoing support. Access, backups, dependencies and risk are reviewed before changes are made—especially when the website was built by another provider.'],
+    overview: ['Content changes, new offers, evolving services and technical issues can make an otherwise good website feel out of date. Having a clear list of priorities helps the right changes happen in the right order.', 'We can work on a defined task or discuss ongoing support. Access, backups, dependencies and risk are reviewed before changes are made, especially when the website was built by another provider.'],
     capabilitiesTitle: 'Website maintenance and improvement services',
     capabilitiesIntro: 'Support can be scoped as a one-off task or a defined set of recurring priorities. Typical work includes:',
     features: [
@@ -227,7 +227,7 @@ const SERVICE_CONTENT = {
     description: 'Website deployment, hosting setup, domain and DNS coordination, production configuration and launch checks for websites and web applications.',
     eyebrow: 'HOSTING · DEPLOYMENT · GO-LIVE',
     h1: 'Move from a finished website to a carefully prepared launch.',
-    intro: 'BeeYonix helps prepare websites and web applications for production—coordinating hosting, deployment settings, domain and DNS configuration, environment variables and launch checks within the agreed scope.',
+    intro: 'BeeYonix helps prepare websites and web applications for production, coordinating hosting, deployment settings, domain and DNS configuration, environment variables and launch checks within the agreed scope.',
     visualLabel: 'DEPLOYMENT PIPELINE', visualSub: 'Configure · Release · Verify',
     proof: ['Production configuration', 'Domain & DNS coordination', 'Launch checklist'],
     overviewTitle: 'A successful launch depends on more than pressing Deploy.',
@@ -251,7 +251,7 @@ const SERVICE_CONTENT = {
       ['04', 'Document access', 'Confirm account ownership, handover steps, renewal responsibilities and ongoing support needs.'],
     ],
     outcomesTitle: 'A production setup your team can understand',
-    outcomesIntro: 'The objective is a launch that is configured and checked against the agreed project requirements—not an unqualified uptime or security guarantee.',
+    outcomesIntro: 'The objective is a launch that is configured and checked against the agreed project requirements, without making an unqualified uptime or security guarantee.',
     outcomes: [ ['Fewer launch gaps', 'Use a repeatable checklist for core configuration and page states.'], ['Clear account ownership', 'Keep client-owned accounts and credentials under the right control.'], ['Documented release steps', 'Make future releases less dependent on undocumented knowledge.'], ['Known running costs', 'Identify third-party subscriptions and usage charges before launch.'] ],
     useCasesTitle: 'Deployment help for different project types',
     useCasesIntro: 'The recommended hosting setup depends on the technology, operating needs, expected traffic and maintenance plan.',
@@ -375,7 +375,7 @@ export function ServiceExperience({ slug, page, openEnquiry }) {
 
     <section className="sxp-related"><div className="shell"><div className="sxp-section-heading rv"><Eyebrow light>RELATED SERVICES</Eyebrow><h2>Connected services for the next step.</h2><p>Some requirements span more than one discipline. Explore adjacent services or describe the full need in one enquiry.</p></div><div className="sxp-related-grid">{relatedData.filter(s => detail.related.includes(s.slug)).map(s => { const R = s.icon; return <Link className="sxp-related-card rv" to={s.slug} key={s.slug}><span><R size={20}/></span><div><h3>{s.title}</h3><p>{s.desc}</p></div><ArrowRight size={17}/></Link>; })}</div></div></section>
 
-    <section className="sxp-final-cta"><div className="shell sxp-final-inner"><div className="sxp-final-orbit" aria-hidden="true"/><div className="rv"><Eyebrow light>LET'S BUILD IT RIGHT</Eyebrow><h2>Bring us the requirement. We'll help define the next step.</h2><p>Tell BeeYonix what you are trying to build or improve. We'll start by understanding the requirement and clarifying a practical scope.</p></div><div className="sxp-final-actions rv"><button className="sxp-btn sxp-btn-yellow" onClick={openEnquiry}>Discuss Your Project <ArrowRight size={17}/></button><a className="sxp-contact-link" href="mailto:beeyonixtech@gmail.com">beeyonixtech@gmail.com <ArrowUpRight size={15}/></a></div></div></section>
+    <section className="sxp-final-cta"><div className="shell sxp-final-inner"><div className="sxp-final-orbit" aria-hidden="true"/><div className="rv"><Eyebrow light>LET'S BUILD IT RIGHT</Eyebrow><h2>Bring us the requirement. We'll help define the next step.</h2><p>Tell BeeYonix what you are trying to build or improve. We'll start by understanding the requirement and clarifying a practical scope.</p></div><div className="sxp-final-actions rv"><button className="sxp-btn sxp-btn-yellow" onClick={openEnquiry}>Discuss Your Project <ArrowRight size={17}/></button><a className="sxp-contact-link" href="mailto:contact@beeyonix.com">contact@beeyonix.com <ArrowUpRight size={15}/></a></div></div></section>
   </>;
 }
 
@@ -425,8 +425,8 @@ export function ServicesLanding({ services, openEnquiry }) {
 
     <section className="sxp-index-process"><div className="shell"><div className="sxp-section-heading rv"><Eyebrow light>HOW WE WORK</Eyebrow><h2>A clear path from brief to delivery.</h2><p>Every project is different, but a visible process helps keep expectations and decisions aligned.</p></div><div className="sxp-index-process-grid">{serviceSteps.map(([n,t,d],i)=>{const I=PROCESS_ICONS[i];return <article className="sxp-index-process-card rv" key={n}><div><span>{n}</span><I size={20}/></div><h3>{t}</h3><p>{d}</p></article>;})}</div></div></section>
 
-    <section className="sxp-index-areas"><div className="shell sxp-index-areas-grid"><div className="rv"><Eyebrow>COMMON BUSINESS NEEDS</Eyebrow><h2>Start with the challenge—not a technology trend.</h2><p>We can help clarify a requirement when the right starting point is not obvious yet. Bring the current workflow, the audience you need to reach or the outcome you want to make possible.</p><button className="sxp-btn sxp-btn-dark" onClick={openEnquiry}>Talk through your requirement <ArrowRight size={16}/></button></div><div className="sxp-area-list rv">{[['A manual process needs structure','Explore whether a small application or workflow could help.'],['The website no longer represents the business','Review the page structure, messaging and conversion path.'],['Content updates are too difficult','Consider CMS sections or platform controls that fit the team.'],['A launch is approaching','Check deployment, domains, forms, metadata and handover tasks.']].map(([t,d],i)=><article key={t}><span>0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={17}/></article>)}</div></div></section>
+    <section className="sxp-index-areas"><div className="shell sxp-index-areas-grid"><div className="rv"><Eyebrow>COMMON BUSINESS NEEDS</Eyebrow><h2>Start with the challenge, not a technology trend.</h2><p>We can help clarify a requirement when the right starting point is not obvious yet. Bring the current workflow, the audience you need to reach or the outcome you want to make possible.</p><button className="sxp-btn sxp-btn-dark" onClick={openEnquiry}>Talk through your requirement <ArrowRight size={16}/></button></div><div className="sxp-area-list rv">{[['A manual process needs structure','Explore whether a small application or workflow could help.'],['The website no longer represents the business','Review the page structure, messaging and conversion path.'],['Content updates are too difficult','Consider CMS sections or platform controls that fit the team.'],['A launch is approaching','Check deployment, domains, forms, metadata and handover tasks.']].map(([t,d],i)=><article key={t}><span>0{i+1}</span><div><h3>{t}</h3><p>{d}</p></div><ArrowUpRight size={17}/></article>)}</div></div></section>
 
-    <section className="sxp-final-cta"><div className="shell sxp-final-inner"><div className="sxp-final-orbit" aria-hidden="true"/><div className="rv"><Eyebrow light>LET'S BUILD IT RIGHT</Eyebrow><h2>Tell us what needs to work better.</h2><p>Share the business requirement, website goal or technical challenge. We will help clarify a sensible next step.</p></div><div className="sxp-final-actions rv"><button className="sxp-btn sxp-btn-yellow" onClick={openEnquiry}>Start a Conversation <ArrowRight size={17}/></button><a className="sxp-contact-link" href="mailto:beeyonixtech@gmail.com">beeyonixtech@gmail.com <ArrowUpRight size={15}/></a></div></div></section>
+    <section className="sxp-final-cta"><div className="shell sxp-final-inner"><div className="sxp-final-orbit" aria-hidden="true"/><div className="rv"><Eyebrow light>LET'S BUILD IT RIGHT</Eyebrow><h2>Tell us what needs to work better.</h2><p>Share the business requirement, website goal or technical challenge. We will help clarify a sensible next step.</p></div><div className="sxp-final-actions rv"><button className="sxp-btn sxp-btn-yellow" onClick={openEnquiry}>Start a Conversation <ArrowRight size={17}/></button><a className="sxp-contact-link" href="mailto:contact@beeyonix.com">contact@beeyonix.com <ArrowUpRight size={15}/></a></div></div></section>
   </>;
 }
