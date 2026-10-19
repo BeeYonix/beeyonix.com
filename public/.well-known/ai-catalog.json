@@ -1,0 +1,249 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "BeeYonix",
+    "identifier": "did:web:beeyonix.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:beeyonix.com:website:home",
+      "displayName": "BeeYonix | Custom Software & Website Development",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/",
+      "description": "Custom application development, business websites and digital tools.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about beeyonix | custom software & website development at BeeYonix?",
+        "Find BeeYonix details for beeyonix | custom software & website development."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:about",
+      "displayName": "About BeeYonix",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/about",
+      "description": "Learn about BeeYonix and its approach to digital project delivery.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about about beeyonix at BeeYonix?",
+        "Find BeeYonix details for about beeyonix."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:services",
+      "displayName": "Digital Services",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/services",
+      "description": "Explore BeeYonix application, website, maintenance and deployment services.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about digital services at BeeYonix?",
+        "Find BeeYonix details for digital services."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:custom-apps",
+      "displayName": "Custom Application Development",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/custom-apps",
+      "description": "Purpose-built business applications, internal tools, portals, dashboards and workflows.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about custom application development at BeeYonix?",
+        "Find BeeYonix details for custom application development."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:websites",
+      "displayName": "Website Design & Development",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/websites",
+      "description": "Responsive, accessible and conversion-focused business websites.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about website design & development at BeeYonix?",
+        "Find BeeYonix details for website design & development."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:low-code-websites",
+      "displayName": "WordPress & Shopify Websites",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/low-code-websites",
+      "description": "WordPress and Shopify development, theme customisation and editable content sections.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about wordpress & shopify websites at BeeYonix?",
+        "Find BeeYonix details for wordpress & shopify websites."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:maintenance-websites",
+      "displayName": "Website Maintenance & Optimisation",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/maintenance-websites",
+      "description": "Website updates, bug fixes, landing pages and technical improvements.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about website maintenance & optimisation at BeeYonix?",
+        "Find BeeYonix details for website maintenance & optimisation."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:hosting",
+      "displayName": "Hosting & Deployment",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/hosting",
+      "description": "Deployment, domain and DNS coordination, hosting configuration and launch support.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about hosting & deployment at BeeYonix?",
+        "Find BeeYonix details for hosting & deployment."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:ai-tools",
+      "displayName": "AI Tools & Automation Roadmap",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/ai-tools",
+      "description": "Planned concepts for lead recovery, tender intelligence and compliance workflows; these are not currently advertised as live agent APIs.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about ai tools & automation roadmap at BeeYonix?",
+        "Find BeeYonix details for ai tools & automation roadmap."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:roadmap",
+      "displayName": "Product Roadmap",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/roadmap",
+      "description": "Current services and planned product concepts from BeeYonix.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about product roadmap at BeeYonix?",
+        "Find BeeYonix details for product roadmap."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:work",
+      "displayName": "Our Approach",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/work",
+      "description": "How BeeYonix approaches discovery, design, development, testing and delivery.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about our approach at BeeYonix?",
+        "Find BeeYonix details for our approach."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:faq",
+      "displayName": "Frequently Asked Questions",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/faq",
+      "description": "Answers about BeeYonix services, project timelines, pricing and delivery.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about frequently asked questions at BeeYonix?",
+        "Find BeeYonix details for frequently asked questions."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:contact",
+      "displayName": "Contact BeeYonix",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/contact",
+      "description": "Contact BeeYonix about project enquiries and digital development services.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about contact beeyonix at BeeYonix?",
+        "Find BeeYonix details for contact beeyonix."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:privacy-policy",
+      "displayName": "Privacy Policy",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/privacy-policy",
+      "description": "Information about handling data submitted through BeeYonix website enquiries.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about privacy policy at BeeYonix?",
+        "Find BeeYonix details for privacy policy."
+      ]
+    },
+    {
+      "identifier": "urn:air:beeyonix.com:website:terms",
+      "displayName": "Terms & Conditions",
+      "type": "text/html",
+      "url": "https://www.beeyonix.com/terms",
+      "description": "Terms for using the BeeYonix website.",
+      "tags": [
+        "beeyonix",
+        "website",
+        "digital-services"
+      ],
+      "representativeQueries": [
+        "Where can I find information about terms & conditions at BeeYonix?",
+        "Find BeeYonix details for terms & conditions."
+      ]
+    }
+  ]
+}
