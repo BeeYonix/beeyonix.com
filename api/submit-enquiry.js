@@ -33,7 +33,9 @@ export default async function handler(req, res) {
   const secret = process.env.RECAPTCHA_SECRET_KEY;
   const body = parseBody(req.body);
   const token = body.token;
-  const action = body.action || 'enquiry';
+  const action = body.action;
+  if (action !== 'enquiry') return res.status(400).json({ ok: false, error: 'Invalid verification action. Please refresh and try again.' });
+  if (typeof token === 'string' && token.length > 10000) return res.status(400).json({ ok: false, error: 'Invalid verification token. Please try again.' });
   const check = validateLead(body.lead);
   if (check.error) return res.status(400).json({ ok: false, error: check.error });
   if (!secret) return res.status(503).json({ ok: false, error: 'BeeYonix enquiry verification is not configured yet.' });
@@ -50,7 +52,7 @@ export default async function handler(req, res) {
     const allowedHosts = (process.env.RECAPTCHA_ALLOWED_HOSTNAMES || 'beeyonix.com,www.beeyonix.com,localhost,127.0.0.1')
       .split(',').map(host => host.trim().toLowerCase()).filter(Boolean);
     const hostname = String(captcha.hostname || '').toLowerCase();
-    const hostOk = Boolean(hostname) && allowedHosts.includes(hostname);
+    const hostOk = Boolean(hostname) && allowedHosts.includes(hostname) && !hostname.endsWith('.');
     const scoreOk = typeof captcha.score === 'number' && captcha.score >= 0.5;
     const actionOk = captcha.action === action;
     if (!captcha.success || !scoreOk || !actionOk || !hostOk) {
