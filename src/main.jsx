@@ -51,11 +51,13 @@ function BeeLogo({ footer = false }) {
         loading={footer ? "lazy" : "eager"}
         decoding="async"
         className="brand-mark-full"
-        src={
-          footer
-            ? "/assets/images/white-yellow.png"
-            : "/assets/images/beeyonix-logo.webp"
-        }
+     
+src={
+  footer
+    ? "/assets/images/white-yellow.png"
+    : "/assets/images/beeyonix-logo-transparent.png"
+}
+
         width="350"
         height="165"
         alt="BeeYonix"
