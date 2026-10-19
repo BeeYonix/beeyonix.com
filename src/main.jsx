@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Code2, Globe2, Layers3, MessageCircle, Phone, ShieldCheck, Sparkles, Workflow, X, Zap, Bot, Database, Rocket, Clock3, Mail, CircleCheck, Braces, Building2, MousePointer2, Server, WandSparkles, Search, Send, Home as HomeIcon, Users, Map, CircleHelp, Wrench, FileText } from 'lucide-react';
 import './overrides.css';
-import AboutPage from './AboutPage.jsx';
-import { ServiceExperience, ServicesLanding } from './ServiceExperience.jsx';
+const AboutPage = lazy(() => import('./AboutPage.jsx'));
+const ServiceExperience = lazy(() => import('./ServiceExperience.jsx').then((module) => ({ default: module.ServiceExperience })));
+const ServicesLanding = lazy(() => import('./ServiceExperience.jsx').then((module) => ({ default: module.ServicesLanding })));
 import ContactForm from './ContactForm.jsx';
-import ContactPage from './ContactPage.jsx';
-import AiToolsPage from './AiToolsPage.jsx';
+const ContactPage = lazy(() => import('./ContactPage.jsx'));
+const AiToolsPage = lazy(() => import('./AiToolsPage.jsx'));
 import { initMarketing, trackPageView } from './marketing.js';
 import './resource-pages.css';
 import './hero-consistency.css';
@@ -47,11 +48,13 @@ function BeeLogo({ footer = false }) {
       aria-label="BeeYonix home"
     >
       <img
+        loading={footer ? "lazy" : "eager"}
+        decoding="async"
         className="brand-mark-full"
         src={
           footer
             ? "/assets/images/white-yellow.png"
-            : "/assets/images/beeyonix-logo-transparent.png"
+            : "/assets/images/beeyonix-logo.webp"
         }
         width="350"
         height="165"
@@ -329,13 +332,13 @@ function App() {
   useEffect(()=>{try { initMarketing(); } catch (error) { console.warn('BeeYonix marketing setup skipped:', error); }},[]);
   useEffect(()=>{try { window.scrollTo({top:0,behavior:'auto'}); } catch { /* Ignore unsupported scroll APIs. */ }},[loc.pathname]);
   useEffect(()=>{if(loc.pathname!=='/')return; if(safeSessionGet('beeyonix-enquiry-seen'))return;const t=setTimeout(()=>{setModalOpen(true);safeSessionSet('beeyonix-enquiry-seen','1');},5000);return()=>clearTimeout(t);},[loc.pathname]);
-  useEffect(()=>{const routePath=loc.pathname==='/'?'/':loc.pathname.replace(/\/+$/,'');const known=Object.prototype.hasOwnProperty.call(seoData,routePath);const [title,description]=seoData[routePath]||['Page Not Found | BeeYonix','The requested page could not be found.'];const canonical=`https://beeyonix.com${routePath}`;document.title=title;document.querySelector('meta[name="description"]')?.setAttribute('content',description);document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);document.querySelector('meta[name="robots"]')?.setAttribute('content',known?'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1':'noindex,follow');document.querySelector('meta[property="og:title"]')?.setAttribute('content',title);document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:url"]')?.setAttribute('content',canonical);document.querySelector('meta[name="twitter:title"]')?.setAttribute('content',title);document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',description);document.querySelector('meta[name="twitter:url"]')?.setAttribute('content',canonical);try { trackPageView(routePath); } catch (error) { console.warn('BeeYonix page-view tracking skipped:', error); }const els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){els.forEach(el=>el.classList.add('in'));return;}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -7% 0px',threshold:.08});els.forEach(el=>io.observe(el));return()=>io.disconnect();},[loc.pathname]);
+  useEffect(()=>{const routePath=loc.pathname==='/'?'/':loc.pathname.replace(/\/+$/,'');const known=Object.prototype.hasOwnProperty.call(seoData,routePath);const [title,description]=seoData[routePath]||['Page Not Found | BeeYonix','The requested page could not be found.'];const canonical=`https://www.beeyonix.com${routePath}`;document.title=title;document.querySelector('meta[name="description"]')?.setAttribute('content',description);document.querySelector('link[rel="canonical"]')?.setAttribute('href',canonical);document.querySelector('meta[name="robots"]')?.setAttribute('content',known?'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1':'noindex,follow');document.querySelector('meta[property="og:title"]')?.setAttribute('content',title);document.querySelector('meta[property="og:description"]')?.setAttribute('content',description);document.querySelector('meta[property="og:url"]')?.setAttribute('content',canonical);document.querySelector('meta[name="twitter:title"]')?.setAttribute('content',title);document.querySelector('meta[name="twitter:description"]')?.setAttribute('content',description);document.querySelector('meta[name="twitter:url"]')?.setAttribute('content',canonical);try { trackPageView(routePath); } catch (error) { console.warn('BeeYonix page-view tracking skipped:', error); }const els=document.querySelectorAll('.rv');if(!('IntersectionObserver'in window)||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){els.forEach(el=>el.classList.add('in'));return;}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -7% 0px',threshold:.08});els.forEach(el=>io.observe(el));return()=>io.disconnect();},[loc.pathname]);
   useEffect(()=>{const h=document.getElementById('hdr');if(!h)return;const f=()=>h.classList.toggle('stuck',scrollY>28);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f);},[]);
-  return <><Header openEnquiry={openEnquiry}/><main id="main"><Routes>
+  return <><Header openEnquiry={openEnquiry}/><main id="main"><Suspense fallback={<div className="route-loading" role="status" aria-live="polite">Loading page…</div>}><Routes>
     <Route path="/" element={<Home openEnquiry={openEnquiry}/>}/><Route path="/about" element={<About openEnquiry={openEnquiry}/>}/><Route path="/services" element={<ServicesIndex openEnquiry={openEnquiry}/>}/>
     {Object.keys(servicePages).map(path=><Route key={path} path={path} element={<ServicePage slug={path} page={servicePages[path]} openEnquiry={openEnquiry}/>}/>)}
     <Route path="/ai-tools" element={<AiToolsPage openEnquiry={openEnquiry}/>}/><Route path="/roadmap" element={<Roadmap openEnquiry={openEnquiry}/>}/><Route path="/work" element={<Work openEnquiry={openEnquiry}/>}/><Route path="/faq" element={<FAQ openEnquiry={openEnquiry}/>}/><Route path="/contact" element={<Contact openEnquiry={openEnquiry}/>}/><Route path="/privacy-policy" element={<Legal privacy/>}/><Route path="/terms" element={<Legal/>}/><Route path="*" element={<NotFound/>}/>
- </Routes></main><TrustpilotReviewInvite/><Footer/><QuickRail/><ChatBotWidget/><ScrollToTopButton/>{loc.pathname !== '/' && <a className="wa-float" href={WA_URL} target="_blank" rel="noreferrer" aria-label="Chat with BeeYonix on WhatsApp"><MessageCircle size={22}/><span>Let's talk</span></a>}<EnquiryModal open={modalOpen} close={closeModal}/></>;
+ </Routes></Suspense></main><TrustpilotReviewInvite/><Footer/><QuickRail/><ChatBotWidget/><ScrollToTopButton/>{loc.pathname !== '/' && <a className="wa-float" href={WA_URL} target="_blank" rel="noreferrer" aria-label="Chat with BeeYonix on WhatsApp"><MessageCircle size={22}/><span>Let's talk</span></a>}<EnquiryModal open={modalOpen} close={closeModal}/></>;
 }
 
 function HeroVisual() { return <div className="hero-visual-wrap"><div className="hero-gridlines"/><svg className="hero-network" viewBox="0 0 600 480" aria-hidden="true"><defs><linearGradient id="beeLine" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#ffd900" stopOpacity=".05"/><stop offset=".55" stopColor="#edae00" stopOpacity=".9"/><stop offset="1" stopColor="#171c25" stopOpacity=".1"/></linearGradient><radialGradient id="beeGlow"><stop stopColor="#ffdf00" stopOpacity=".32"/><stop offset="1" stopColor="#ffdf00" stopOpacity="0"/></radialGradient></defs><circle cx="300" cy="238" r="220" fill="url(#beeGlow)"/><g fill="none" stroke="url(#beeLine)" strokeWidth="1.4" strokeDasharray="5 8" className="network-flow"><path d="M300 238 L130 90 L78 140"/><path d="M300 238 L474 92 L522 154"/><path d="M300 238 L488 344 L520 300"/><path d="M300 238 L154 375 L70 325"/><path d="M300 238 L300 50"/><path d="M300 238 L320 426"/></g><g className="network-ring" fill="none" stroke="#f7cc00" strokeOpacity=".34"><circle cx="300" cy="238" r="170"/><circle cx="300" cy="238" r="205" strokeDasharray="4 9"/><circle cx="300" cy="238" r="125" strokeOpacity=".14"/></g><g className="network-core"><path d="M260 171h60c40 0 57 19 57 47 0 18-11 31-30 37 23 7 35 21 35 42 0 31-23 49-63 49h-78V171Z" fill="#111821"/><path d="M238 198l43 40-43 43Z" fill="#ffe000"/><path d="M238 281h72l-24 27h-48Z" fill="#ff9f00"/><circle cx="300" cy="238" r="109" fill="none" stroke="#fff" strokeOpacity=".16"/></g><g className="node-card node-a"><rect width="142" height="64" rx="13"/><circle cx="22" cy="22" r="6"/><text x="38" y="26">Websites</text><text className="node-small" x="18" y="46">Design · Develop · Launch</text></g><g className="node-card node-b"><rect width="144" height="64" rx="13"/><circle cx="22" cy="22" r="6"/><text x="38" y="26">Custom apps</text><text className="node-small" x="18" y="46">Built around your workflow</text></g><g className="node-card node-c"><rect width="148" height="64" rx="13"/><circle cx="22" cy="22" r="6"/><text x="38" y="26">AI products</text><text className="node-small" x="18" y="46">Roadmap in progress</text></g><g className="node-card node-d"><rect width="138" height="64" rx="13"/><circle cx="22" cy="22" r="6"/><text x="38" y="26">Automation</text><text className="node-small" x="18" y="46">Less repetitive work</text></g></svg><div className="hero-floating-badge badge-one"><span><Code2 size={16}/></span><div><b>Built to fit</b><small>Not one-size-fits-all</small></div></div><div className="hero-floating-badge badge-two"><span><Sparkles size={16}/></span><div><b>Made for what's next</b><small>Products in the pipeline</small></div></div></div>; }
@@ -493,10 +496,10 @@ function ResourceHero({variant,current,eyebrow,title,highlight,text,openEnquiry,
 
 function ResourceSchema({ path, title, description, faqItems = [] }) {
   const current = path === '/roadmap' ? 'Product Roadmap' : path === '/work' ? 'Our Approach' : 'FAQ';
-  const url = `https://beeyonix.com${path}`;
+  const url = `https://www.beeyonix.com${path}`;
   const graph = [
-    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': 'https://beeyonix.com/#website' }, about: { '@id': 'https://beeyonix.com/#organization' }, inLanguage: 'en-IN', breadcrumb: { '@id': `${url}#breadcrumb` } },
-    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' }, { '@type': 'ListItem', position: 2, name: current, item: url } ] },
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': 'https://www.beeyonix.com/#website' }, about: { '@id': 'https://www.beeyonix.com/#organization' }, inLanguage: 'en-IN', breadcrumb: { '@id': `${url}#breadcrumb` } },
+    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' }, { '@type': 'ListItem', position: 2, name: current, item: url } ] },
   ];
   if (faqItems.length) graph.push({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqItems.map(([q,a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }) }} />;

@@ -803,3 +803,7 @@
 @media (max-width: 767px) {
   .bx-intro-section, .bx-services-section, .bx-feature-section, .bx-ai-section, .bx-process-section, .bx-audience-section, .trustpilot-invite { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 }
+
+
+/* Keep route code-split fallback compact and avoid a blank viewport during chunk fetches. */
+.route-loading{min-height:42vh;display:grid;place-items:center;padding:32px;color:#596273;font:500 14px/1.5 system-ui,-apple-system,sans-serif}
