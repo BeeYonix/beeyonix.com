@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://beeyonix.com/sitemap.xml
+Sitemap: https://www.beeyonix.com/sitemap.xml
+
+# Agentic Resource Discovery (ARD) manifest
+Agentmap: https://www.beeyonix.com/.well-known/ard.json

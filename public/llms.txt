@@ -1,29 +1,38 @@
 # BeeYonix
 
-BeeYonix is a digital development brand focused on custom applications, website design and development, low-code websites, maintenance, hosting and deployment.
+> BeeYonix provides custom application development, business website design and development, low-code website builds, website maintenance, hosting and deployment support. AI products listed in the roadmap are planned concepts, not currently available agent APIs.
 
-## Stage 1: Services
-- Custom applications: /custom-apps
-- Website design and development: /websites
-- WordPress and Shopify websites: /low-code-websites
-- Website maintenance and landing pages: /maintenance-websites
-- Hosting and deployment: /hosting
-- Services directory: /services
+## Website
+- [BeeYonix | Custom Software & Website Development](https://www.beeyonix.com/): Custom application development, business websites and digital tools.
+- [About BeeYonix](https://www.beeyonix.com/about): Learn about BeeYonix and its approach to digital project delivery.
+- [Digital Services](https://www.beeyonix.com/services): Explore BeeYonix application, website, maintenance and deployment services.
+- [Custom Application Development](https://www.beeyonix.com/custom-apps): Purpose-built business applications, internal tools, portals, dashboards and workflows.
+- [Website Design & Development](https://www.beeyonix.com/websites): Responsive, accessible and conversion-focused business websites.
+- [WordPress & Shopify Websites](https://www.beeyonix.com/low-code-websites): WordPress and Shopify development, theme customisation and editable content sections.
+- [Website Maintenance & Optimisation](https://www.beeyonix.com/maintenance-websites): Website updates, bug fixes, landing pages and technical improvements.
+- [Hosting & Deployment](https://www.beeyonix.com/hosting): Deployment, domain and DNS coordination, hosting configuration and launch support.
+- [AI Tools & Automation Roadmap](https://www.beeyonix.com/ai-tools): Planned concepts for lead recovery, tender intelligence and compliance workflows; these are not currently advertised as live agent APIs.
+- [Product Roadmap](https://www.beeyonix.com/roadmap): Current services and planned product concepts from BeeYonix.
+- [Our Approach](https://www.beeyonix.com/work): How BeeYonix approaches discovery, design, development, testing and delivery.
+- [Frequently Asked Questions](https://www.beeyonix.com/faq): Answers about BeeYonix services, project timelines, pricing and delivery.
+- [Contact BeeYonix](https://www.beeyonix.com/contact): Contact BeeYonix about project enquiries and digital development services.
+- [Privacy Policy](https://www.beeyonix.com/privacy-policy): Information about handling data submitted through BeeYonix website enquiries.
+- [Terms & Conditions](https://www.beeyonix.com/terms): Terms for using the BeeYonix website.
 
-## Stage 2: Planned products
-- AI Lead Recovery / Receptionist
-- AI Tender Intelligence
-- AI Compliance / ISO OS
-- Future CRM and inventory applications, subject to product validation and development
-- AI tools for business automation (planned concepts only): /ai-tools
-  - AI Lead Recovery / Receptionist: missed-enquiry and follow-up workflow concept
-  - AI Tender Intelligence: tender discovery and document-review workflow concept
-  - AI Compliance / ISO OS: compliance evidence and audit-preparation workflow concept
-- Overall roadmap: /roadmap
+## Services
+- [Custom application development](https://www.beeyonix.com/custom-apps): Business applications, internal tools, portals, dashboards and workflows.
+- [Website design and development](https://www.beeyonix.com/websites): Responsive business websites and landing pages.
+- [WordPress and Shopify development](https://www.beeyonix.com/low-code-websites): CMS and commerce website builds.
+- [Maintenance and optimisation](https://www.beeyonix.com/maintenance-websites): Content updates, fixes and performance improvements.
+- [Hosting and deployment](https://www.beeyonix.com/hosting): Production deployment and launch support.
 
-The products listed as planned concepts are not represented as currently available. Features, pricing and release dates may change.
+## AI product roadmap
+- [AI tools roadmap](https://www.beeyonix.com/ai-tools): Planned concepts for lead recovery, tender intelligence and compliance workflows. These are not represented as currently available products or callable agents.
+- [Product roadmap](https://www.beeyonix.com/roadmap): Current services and future product concepts.
 
 ## Contact
-- Phone / WhatsApp: +91 6362638317
-- Email: beeyonixtech@gmail.com
-- Contact page: /contact
+- [Contact page](https://www.beeyonix.com/contact)
+- Email: [contact@beeyonix.com](mailto:contact@beeyonix.com)
+- Phone: [+91 63626 38317](tel:+916362638317)
+- [LinkedIn](https://www.linkedin.com/company/beeyonix)
+- [Instagram](https://www.instagram.com/bee.yonix/)
