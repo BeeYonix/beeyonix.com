@@ -146,28 +146,36 @@ function TrustpilotReviewInvite() {
   useEffect(() => {
     const widget = widgetRef.current;
     if (!widget) return;
-
+    let cancelled = false;
+    let script = document.querySelector('script[data-beeyonix-trustpilot]');
     const initialise = () => {
-      if (window.Trustpilot) {
+      if (!cancelled && window.Trustpilot && widget.isConnected) {
         window.Trustpilot.loadFromElement(widget, true);
       }
     };
-
-    const script = document.querySelector(
-      'script[src*="trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"]'
-    );
-
-    if (window.Trustpilot) {
-      initialise();
-    } else if (script) {
-      script.addEventListener('load', initialise);
-    }
-
-    return () => {
-      if (script) {
-        script.removeEventListener('load', initialise);
+    const load = () => {
+      if (window.Trustpilot) { initialise(); return; }
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js';
+        script.async = true;
+        script.dataset.beeyonixTrustpilot = 'true';
+        document.head.appendChild(script);
       }
+      script.addEventListener('load', initialise, { once: true });
     };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      }, { rootMargin: '300px 0px' });
+      observer.observe(widget);
+      return () => { cancelled = true; observer.disconnect(); };
+    }
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   return (
@@ -364,9 +372,21 @@ function HomeHeroVisual() {
   </div>;
 }
 
-function Home({openEnquiry}) { return <>
+function Home({openEnquiry}) {
+  const [playHeroVideo, setPlayHeroVideo] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
+    const update = () => {
+      const saveData = Boolean(navigator.connection?.saveData);
+      setPlayHeroVideo(media.matches && !saveData);
+    };
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  return <>
   <section className="home-hero" id="top">
-    <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>
+    {playHeroVideo && <video className="home-hero-video" autoPlay muted loop playsInline preload="none" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>}
     <div className="home-hero-shade" aria-hidden="true"/><div className="home-hero-gridlines" aria-hidden="true"/>
     <div className="shell home-hero-grid">
       <div className="home-hero-copy">
