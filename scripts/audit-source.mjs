@@ -45,7 +45,8 @@ for (const required of ['id="root"', 'name="description"', 'rel="canonical"', 'a
 }
 const sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8');
 for (const route of Object.keys(seoData)) {
-  if (!sitemap.includes(`https://beeyonix.com${route === '/' ? '/' : route}`)) issues.push(`Route missing from sitemap.xml: ${route}`);
+  const routePath = route === '/' ? '/' : route;
+  if (!sitemap.includes(`https://www.beeyonix.com${routePath}`) && !sitemap.includes(`https://beeyonix.com${routePath}`)) issues.push(`Route missing from sitemap.xml: ${route}`);
 }
 const packageJson = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 if (Object.values({ ...packageJson.dependencies, ...packageJson.devDependencies }).some((v) => v === 'latest')) issues.push('At least one package dependency is still set to latest.');

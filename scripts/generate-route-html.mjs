@@ -5,7 +5,7 @@ import { seoData } from '../src/seo-data.js';
 const outDir = path.resolve('dist');
 const template = await readFile(path.join(outDir, 'index.html'), 'utf8');
 const escapeAttr = (value) => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const canonicalFor = (route) => `https://beeyonix.com${route === '/' ? '/' : route}`;
+const canonicalFor = (route) => `https://www.beeyonix.com${route === '/' ? '/' : route}`;
 function replaceMeta(html, regex, replacement) {
   if (!regex.test(html)) throw new Error(`Expected metadata tag not found: ${regex}`);
   return html.replace(regex, replacement);
@@ -28,10 +28,10 @@ function htmlForRoute(route, [title, description]) {
   // Only pages without their own runtime schema get a static breadcrumb node, avoiding duplicate graph IDs.
   if (route === '/' || route === '/privacy-policy' || route === '/terms') {
     const pageId = `${canonical}#webpage`;
-    const graph = [{ '@type': route === '/' ? 'HomePage' : 'WebPage', '@id': pageId, url: canonical, name: title, description, isPartOf: { '@id': 'https://beeyonix.com/#website' }, about: { '@id': 'https://beeyonix.com/#organization' }, inLanguage: 'en-IN' }];
+    const graph = [{ '@type': route === '/' ? 'HomePage' : 'WebPage', '@id': pageId, url: canonical, name: title, description, isPartOf: { '@id': 'https://www.beeyonix.com/#website' }, about: { '@id': 'https://www.beeyonix.com/#organization' }, inLanguage: 'en-IN' }];
     if (route !== '/') {
       const currentLabel = route === '/terms' ? 'Terms & Conditions' : 'Privacy Policy';
-      graph.push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' }, { '@type': 'ListItem', position: 2, name: currentLabel, item: canonical } ] });
+      graph.push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' }, { '@type': 'ListItem', position: 2, name: currentLabel, item: canonical } ] });
     }
     const staticSchema = `<script id="beeyonix-prerender-page-schema" type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
     html = html.replace('</head>', `  ${staticSchema}\n  </head>`);
