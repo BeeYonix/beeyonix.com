@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Code2, Globe2, Layers3, MessageCircle, Phone, ShieldCheck, Sparkles, Workflow, X, Zap, Bot, Database, Rocket, Clock3, Mail, CircleCheck, Braces, Building2, MousePointer2, Server, WandSparkles, Search, Send, Home as HomeIcon, Users, Map, CircleHelp, Wrench, FileText } from 'lucide-react';
+import { inject } from '@vercel/analytics';
 import './overrides.css';
 const AboutPage = lazy(() => import('./AboutPage.jsx'));
 const ServiceExperience = lazy(() => import('./ServiceExperience.jsx').then((module) => ({ default: module.ServiceExperience })));
@@ -561,6 +562,7 @@ if (rootElement) {
   createRoot(rootElement).render(<React.StrictMode><AppRoot/></React.StrictMode>);
   window.__BEEYONIX_APP_STARTED__ = true;
   if (window.__BEEYONIX_BOOT_TIMER__) window.clearTimeout(window.__BEEYONIX_BOOT_TIMER__);
+  inject();
 } else {
   console.error('BeeYonix could not start: #root mount element is missing.');
 }
