@@ -330,11 +330,11 @@ export function ServiceExperience({ slug, page, openEnquiry }) {
   ];
   useEffect(() => {
     if (!detail || typeof document === 'undefined') return;
-    const canonical = `https://beeyonix.com${slug}`;
+    const canonical = `https://www.beeyonix.com${slug}`;
     const faqEntities = detail.faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } }));
     const jsonLd = [
-      { '@context': 'https://schema.org', '@type': 'Service', '@id': `${canonical}#service`, name: detail.name, serviceType: detail.serviceType, url: canonical, description: detail.description, provider: { '@id': 'https://beeyonix.com/#organization' }, mainEntityOfPage: canonical },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' }, { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://beeyonix.com/services' }, { '@type': 'ListItem', position: 3, name: detail.name, item: canonical } ] },
+      { '@context': 'https://schema.org', '@type': 'Service', '@id': `${canonical}#service`, name: detail.name, serviceType: detail.serviceType, url: canonical, description: detail.description, provider: { '@id': 'https://www.beeyonix.com/#organization' }, mainEntityOfPage: canonical },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' }, { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.beeyonix.com/services' }, { '@type': 'ListItem', position: 3, name: detail.name, item: canonical } ] },
       { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqEntities },
     ];
     let script = document.getElementById('beeyonix-service-structured-data');
@@ -384,7 +384,7 @@ export function ServiceExperience({ slug, page, openEnquiry }) {
 export function ServicesLanding({ services, openEnquiry }) {
   const playHeroVideo = useDesktopMotionVideo();
   useEffect(() => {
-    const canonical = 'https://beeyonix.com/services';
+    const canonical = 'https://www.beeyonix.com/services';
     const currentServices = services.filter((item) => item.slug !== '/ai-tools');
     const schema = {
       '@context': 'https://schema.org',
@@ -395,10 +395,10 @@ export function ServicesLanding({ services, openEnquiry }) {
       description: 'Custom application development, website design and development, WordPress and Shopify websites, website maintenance, landing pages, and hosting and deployment.',
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: currentServices.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: `https://beeyonix.com${item.slug}` }))
+        itemListElement: currentServices.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: `https://www.beeyonix.com${item.slug}` }))
       },
       breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' },
         { '@type': 'ListItem', position: 2, name: 'Services', item: canonical }
       ] }
     };

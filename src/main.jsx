@@ -358,6 +358,7 @@ function ScrollToTopButton() {
 
 function App() {
   const loc=useLocation(),[modalOpen,setModalOpen]=useState(false);
+  useEffect(()=>{const prerender=document.querySelector('.seo-static-content');if(prerender)prerender.remove();},[]);
   const openEnquiry=React.useCallback(()=>setModalOpen(true),[]), closeModal=React.useCallback(()=>setModalOpen(false),[]);
   useEffect(()=>{try { initMarketing(); } catch (error) { console.warn('BeeYonix marketing setup skipped:', error); }},[]);
   useEffect(()=>{try { window.scrollTo({top:0,behavior:'auto'}); } catch { /* Ignore unsupported scroll APIs. */ }},[loc.pathname]);
@@ -575,6 +576,7 @@ class AppErrorBoundary extends React.Component {
 function AppRoot(){return <AppErrorBoundary><BrowserRouter><App/></BrowserRouter></AppErrorBoundary>;}
 const rootElement = document.getElementById('root');
 if (rootElement) {
+  rootElement.querySelector('.seo-static-content')?.remove();
   createRoot(rootElement).render(<React.StrictMode><AppRoot/></React.StrictMode>);
   window.__BEEYONIX_APP_STARTED__ = true;
   if (window.__BEEYONIX_BOOT_TIMER__) window.clearTimeout(window.__BEEYONIX_BOOT_TIMER__);

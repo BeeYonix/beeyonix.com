@@ -12,6 +12,6 @@ export const seoData = {
   '/work':['Our Approach to Digital Projects | BeeYonix','See how BeeYonix approaches custom application development and website design, from discovery and UX planning through development, testing, deployment and handover.'],
   '/faq':['FAQs | BeeYonix Website & Custom Software Services','Find answers about BeeYonix custom application development, website design, WordPress and Shopify projects, pricing, timelines, hosting and planned AI products.'],
   '/contact':['Contact BeeYonix | Custom Application & Website Development','Contact BeeYonix about custom application development, website design and development, WordPress and Shopify websites, website maintenance, hosting and planned AI tools. Call, email or send a project enquiry.'],
-  '/privacy-policy':['Privacy Policy | BeeYonix','How BeeYonix handles information sent through project enquiries.'],
-  '/terms':['Terms & Conditions | BeeYonix','Terms for using the BeeYonix website.'],
+  '/privacy-policy':['BeeYonix Privacy Policy | Enquiry Data & Contact','How BeeYonix handles information sent through project enquiries, how it is used and retained, and how to contact us about your data.'],
+  '/terms':['BeeYonix Terms & Conditions | Website Use','Terms for using the BeeYonix website, understanding service and roadmap information, acceptable use, availability and contact.'],
 };
