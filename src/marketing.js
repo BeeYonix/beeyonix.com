@@ -1,4 +1,4 @@
-const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || 'G-2XQT05FH1M';
+const GA4_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || 'G-5FC5Y5EJ6P';
 const GOOGLE_ADS_ID = import.meta.env.VITE_GOOGLE_ADS_ID || '';
 const GOOGLE_ADS_CONVERSION_LABEL = import.meta.env.VITE_GOOGLE_ADS_CONVERSION_LABEL || '';
 const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || '';
