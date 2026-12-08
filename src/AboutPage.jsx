@@ -116,14 +116,14 @@ function AboutSchema() {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'About BeeYonix',
-      url: 'https://beeyonix.com/about',
+      url: 'https://www.beeyonix.com/about',
       description: 'Learn about BeeYonix, its custom application and website development services, working principles, and planned AI product roadmap.',
-      isPartOf: { '@type': 'WebSite', name: 'BeeYonix', url: 'https://beeyonix.com/' },
+      isPartOf: { '@type': 'WebSite', name: 'BeeYonix', url: 'https://www.beeyonix.com/' },
       mainEntity: {
         '@type': 'Organization',
         name: 'BeeYonix',
-        url: 'https://beeyonix.com/',
-        logo: 'https://beeyonix.com/assets/images/beeyonix-logo-transparent.webp',
+        url: 'https://www.beeyonix.com/',
+        logo: 'https://www.beeyonix.com/assets/images/beeyonix-logo-transparent.webp',
         email: EMAIL,
         telephone: '+91-6362638317',
         sameAs: [LINKEDIN_URL, INSTAGRAM_URL]
@@ -131,8 +131,8 @@ function AboutSchema() {
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' },
-          { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://beeyonix.com/about' }
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' },
+          { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://www.beeyonix.com/about' }
         ]
       }
     });

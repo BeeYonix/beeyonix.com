@@ -14,7 +14,7 @@ const EMAIL = 'contact@beeyonix.com';
 const WHATSAPP_URL = `https://wa.me/91${PHONE}`;
 const LINKEDIN_URL = 'https://www.linkedin.com/company/beeyonix';
 const INSTAGRAM_URL = 'https://www.instagram.com/bee.yonix?dlrf=MWczaGY5MGxscWRocQ==';
-const CONTACT_URL = 'https://beeyonix.com/contact';
+const CONTACT_URL = 'https://www.beeyonix.com/contact';
 const CONTACT_DESCRIPTION = 'Contact BeeYonix about custom application development, website design and development, WordPress and Shopify websites, website maintenance, hosting and planned AI tools. Call, email or send a project enquiry.';
 
 // Lucide React v1.x no longer exports social-network brand marks. Keep these
@@ -86,9 +86,9 @@ function ContactSchema() {
           url: CONTACT_URL,
           name: 'Contact BeeYonix | Custom Application & Website Development',
           description: CONTACT_DESCRIPTION,
-          isPartOf: { '@id': 'https://beeyonix.com/#website' },
-          about: { '@id': 'https://beeyonix.com/#organization' },
-          mainEntity: { '@id': 'https://beeyonix.com/#organization' },
+          isPartOf: { '@id': 'https://www.beeyonix.com/#website' },
+          about: { '@id': 'https://www.beeyonix.com/#organization' },
+          mainEntity: { '@id': 'https://www.beeyonix.com/#organization' },
           breadcrumb: { '@id': `${CONTACT_URL}#breadcrumb` },
           inLanguage: 'en-IN'
         },
@@ -96,15 +96,15 @@ function ContactSchema() {
           '@type': 'BreadcrumbList',
           '@id': `${CONTACT_URL}#breadcrumb`,
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' },
             { '@type': 'ListItem', position: 2, name: 'Contact Us', item: CONTACT_URL }
           ]
         },
         {
           '@type': 'Organization',
-          '@id': 'https://beeyonix.com/#organization',
+          '@id': 'https://www.beeyonix.com/#organization',
           name: 'BeeYonix',
-          url: 'https://beeyonix.com/',
+          url: 'https://www.beeyonix.com/',
           email: EMAIL,
           telephone: PHONE_INTL,
           sameAs: [LINKEDIN_URL, INSTAGRAM_URL],

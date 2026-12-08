@@ -149,25 +149,25 @@ export default function AiToolsPage({ openEnquiry }) {
     '@graph': [
       {
         '@type': 'WebPage',
-        '@id': 'https://beeyonix.com/ai-tools#webpage',
-        url: 'https://beeyonix.com/ai-tools',
+        '@id': 'https://www.beeyonix.com/ai-tools#webpage',
+        url: 'https://www.beeyonix.com/ai-tools',
         name: 'AI Tools for Business Automation | BeeYonix Roadmap',
         description: 'Explore BeeYonix planned AI product concepts for lead recovery and reception, tender intelligence, and compliance workflows.',
-        isPartOf: { '@id': 'https://beeyonix.com/#website' },
-        about: { '@id': 'https://beeyonix.com/#organization' },
+        isPartOf: { '@id': 'https://www.beeyonix.com/#website' },
+        about: { '@id': 'https://www.beeyonix.com/#organization' },
         inLanguage: 'en-IN',
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://beeyonix.com/ai-tools#breadcrumb',
+        '@id': 'https://www.beeyonix.com/ai-tools#breadcrumb',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://beeyonix.com/' },
-          { '@type': 'ListItem', position: 2, name: 'AI Tools', item: 'https://beeyonix.com/ai-tools' },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.beeyonix.com/' },
+          { '@type': 'ListItem', position: 2, name: 'AI Tools', item: 'https://www.beeyonix.com/ai-tools' },
         ],
       },
       {
         '@type': 'ItemList',
-        '@id': 'https://beeyonix.com/ai-tools#planned-concepts',
+        '@id': 'https://www.beeyonix.com/ai-tools#planned-concepts',
         name: 'BeeYonix planned AI product concepts',
         description: 'Concepts in planning, not currently available software products.',
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
@@ -179,7 +179,7 @@ export default function AiToolsPage({ openEnquiry }) {
       },
       {
         '@type': 'FAQPage',
-        '@id': 'https://beeyonix.com/ai-tools#faq',
+        '@id': 'https://www.beeyonix.com/ai-tools#faq',
         mainEntity: faqs.map(item => ({
           '@type': 'Question', name: item.q,
           acceptedAnswer: { '@type': 'Answer', text: item.a },

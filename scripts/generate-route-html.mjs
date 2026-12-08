@@ -34,7 +34,11 @@ function staticContent(route) {
 function htmlForRoute(route, [title, description]) {
   const canonical = canonicalFor(route);
   let html = template;
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>/, (root) => `<div id="root">${root.replace(/<div class="boot-screen"[\s\S]*?<\/div>/, '').replace(/<\/div>$/, '')}${staticContent(route)}</div>`);
+  html = html.replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<noscript)/, (_match, opening, closing) => `${opening}${staticContent(route)}${closing}`);
+  const prerenderedRoot = html.match(/<div id="root">([\s\S]*?)<\/div>\s*<noscript/i);
+  if (!prerenderedRoot || (prerenderedRoot[1].match(/class="seo-static-content"/g) || []).length !== 1) {
+    throw new Error(`Expected exactly one static content section for ${route}.`);
+  }
   html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = replaceMeta(html, /<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${escapeHtml(description)}" />`);
   html = replaceMeta(html, /<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);

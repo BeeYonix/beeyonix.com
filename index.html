@@ -98,7 +98,7 @@
           if (!root || root.querySelector('.boot-error')) return;
           var scriptTarget = event && event.target && event.target.tagName === 'SCRIPT' ? event.target.src : '';
           var modulePath = scriptTarget ? new URL(scriptTarget, window.location.href).pathname : '/src/main.jsx';
-          root.innerHTML = '<div class="boot-screen boot-error" role="alert"><span class="boot-mark">B<span>X</span></span><h1>BeeYonix could not start.</h1><p>The JavaScript entry module failed before React could render.</p><p><strong>Module:</strong> <code>' + modulePath.replace(/[&<>"']/g, '') + '</code></p><p>Check the Vite terminal for the first import or transform error. After fixing it, restart the dev server and reload this page.</p><p><a href="mailto:beeyonixtech@gmail.com">Contact BeeYonix</a></p></div>';
+          root.innerHTML = '<div class="boot-screen boot-error" role="alert"><span class="boot-mark">B<span>X</span></span><h1>BeeYonix could not start.</h1><p>The JavaScript entry module failed before React could render.</p><p><strong>Module:</strong> <code>' + modulePath.replace(/[&<>"']/g, '') + '</code></p><p>Check the Vite terminal for the first import or transform error. After fixing it, restart the dev server and reload this page.</p><p><a href="mailto:contact@beeyonix.com">Contact BeeYonix</a></p></div>';
         }
         window.__BEEYONIX_APP_STARTED__ = false;
         window.__BEEYONIX_BOOT_TIMER__ = window.setTimeout(showStartupError, 12000);
