@@ -791,6 +791,14 @@
 .home-hero { background-image: url('/assets/images/beeyonix-hero-poster.webp'); background-size: cover; background-position: center; }
 @media (max-width: 899px) {
   .home-hero-video { display: none !important; }
+  .home-hero-line > span,
+  .home-hero-sub,
+  .home-hero-actions,
+  .home-hero-viz {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .home-viz-node { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .home-viz-pulses circle { filter: none; }
   .home-viz-flow, .home-viz-orbit, .home-ai-pulse, .home-viz-node { animation: none !important; }
@@ -801,6 +809,10 @@
 }
 /* Keep long below-the-fold sections from competing with initial mobile rendering. */
 @media (max-width: 767px) {
+  main > .sec {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
   .bx-intro-section, .bx-services-section, .bx-feature-section, .bx-ai-section, .bx-process-section, .bx-audience-section, .bx-cta, .trustpilot-invite { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 }
 

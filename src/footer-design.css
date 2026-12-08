@@ -273,3 +273,19 @@
   background-image: none !important;
   box-shadow: none !important;
 }
+
+/* Keep decorative, below-the-fold background photos off the first mobile load. */
+@media (max-width: 767px) {
+  .ft {
+    background-image:
+      radial-gradient(ellipse at 88% 6%, rgba(255, 213, 0, .12) 0%, rgba(255, 213, 0, 0) 34%),
+      linear-gradient(104deg, #080d13 0%, #0b1017 100%) !important;
+    background-attachment: scroll !important;
+  }
+  .trustpilot-invite {
+    background-image:
+      radial-gradient(ellipse at 82% 18%, rgba(255, 215, 105, .16), transparent 40%),
+      linear-gradient(110deg, #fffdf7 0%, #fff9e7 100%) !important;
+    background-attachment: scroll !important;
+  }
+}

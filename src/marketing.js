@@ -13,6 +13,23 @@ function appendScript(src, id) {
   document.head.appendChild(script);
 }
 
+function appendScriptAfterEngagement(src, id) {
+  let started = false;
+  const events = ['click', 'keydown'];
+  let fallback;
+  const load = () => {
+    if (started) return;
+    started = true;
+    window.clearTimeout(fallback);
+    events.forEach((event) => window.removeEventListener(event, load));
+    appendScript(src, id);
+  };
+
+  events.forEach((event) => window.addEventListener(event, load, { once: true, passive: true }));
+  // Keep third-party tags off the critical first-view window for passive visits.
+  fallback = window.setTimeout(load, 20000);
+}
+
 export function initMarketing() {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
@@ -23,7 +40,7 @@ export function initMarketing() {
     window.gtag('js', new Date());
     if (GA4_ID) window.gtag('config', GA4_ID, { send_page_view: false });
     if (GOOGLE_ADS_ID && GOOGLE_ADS_ID !== GA4_ID) window.gtag('config', GOOGLE_ADS_ID, { send_page_view: false });
-    appendScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleTagId)}`, 'beeyonix-google-tag');
+    appendScriptAfterEngagement(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(googleTagId)}`, 'beeyonix-google-tag');
   }
   if (META_PIXEL_ID) {
     if (!window.fbq) {
@@ -37,7 +54,7 @@ export function initMarketing() {
       window.fbq = fbq;
     }
     window.fbq('init', META_PIXEL_ID);
-    appendScript('https://connect.facebook.net/en_US/fbevents.js', 'beeyonix-meta-pixel');
+    appendScriptAfterEngagement('https://connect.facebook.net/en_US/fbevents.js', 'beeyonix-meta-pixel');
   }
 }
 
