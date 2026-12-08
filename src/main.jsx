@@ -6,7 +6,7 @@ import './overrides.css';
 const AboutPage = lazy(() => import('./AboutPage.jsx'));
 const ServiceExperience = lazy(() => import('./ServiceExperience.jsx').then((module) => ({ default: module.ServiceExperience })));
 const ServicesLanding = lazy(() => import('./ServiceExperience.jsx').then((module) => ({ default: module.ServicesLanding })));
-import ContactForm from './ContactForm.jsx';
+const ContactForm = lazy(() => import('./ContactForm.jsx'));
 const ContactPage = lazy(() => import('./ContactPage.jsx'));
 const AiToolsPage = lazy(() => import('./AiToolsPage.jsx'));
 import { initMarketing, trackPageView } from './marketing.js';
@@ -15,7 +15,7 @@ import './hero-consistency.css';
 import './footer-design.css';
 import { seoData } from './seo-data.js';
 import './chatbot-responsive.css';
-import { CHAT_KNOWLEDGE_BASE, getChatKnowledgeAnswer } from './chatbot-knowledge.js';
+import { useDesktopMotionVideo } from './performance.js';
 
 const PHONE = '6362638317';
 const EMAIL = 'contact@beeyonix.com';
@@ -54,8 +54,8 @@ function BeeLogo({ footer = false }) {
      
 src={
   footer
-    ? "/assets/images/white-yellow.png"
-    : "/assets/images/beeyonix-logo-transparent.png"
+    ? "/assets/images/white-yellow.webp"
+    : "/assets/images/beeyonix-logo-transparent.webp"
 }
 
         width="350"
@@ -143,7 +143,7 @@ function QuickRail() { return <nav className="quick-rail" aria-label="Quick cont
   <a className="rail-mail" data-label="Mail" href="mailto:contact@beeyonix.com" aria-label="Email BeeYonix at contact@beeyonix.com" title="Mail"><Mail size={18}/></a>
 </nav>; }
 
-function EnquiryModal({open,close}) { useEffect(()=>{document.body.classList.toggle('pf-open',open);return()=>document.body.classList.remove('pf-open');},[open]);useEffect(()=>{if(!open)return;const f=e=>e.key==='Escape'&&close();window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f);},[open,close]);if(!open)return null;return <div className="pf-overlay open" role="dialog" aria-modal="true" aria-label="Talk to our experts" onMouseDown={e=>e.target===e.currentTarget&&close()}><div className="pf-modal"><button className="pf-close" onClick={close} type="button" aria-label="Close enquiry form"><X size={18}/></button><div className="pf-head"><h3>Talk to Our Experts</h3></div><ContactForm compact/></div></div>; }
+function EnquiryModal({open,close}) { useEffect(()=>{document.body.classList.toggle('pf-open',open);return()=>document.body.classList.remove('pf-open');},[open]);useEffect(()=>{if(!open)return;const f=e=>e.key==='Escape'&&close();window.addEventListener('keydown',f);return()=>window.removeEventListener('keydown',f);},[open,close]);if(!open)return null;return <div className="pf-overlay open" role="dialog" aria-modal="true" aria-label="Talk to our experts" onMouseDown={e=>e.target===e.currentTarget&&close()}><div className="pf-modal"><button className="pf-close" onClick={close} type="button" aria-label="Close enquiry form"><X size={18}/></button><div className="pf-head"><h3>Talk to Our Experts</h3></div><Suspense fallback={<div className="route-loading" role="status">Loading enquiry form…</div>}><ContactForm compact/></Suspense></div></div>; }
 
 function TrustpilotReviewInvite() {
   const widgetRef = React.useRef(null);
@@ -254,8 +254,32 @@ function ChatBotWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([{ role: 'assistant', text: 'Welcome to BeeYonix. I can answer common questions about our services, company information, project process, contact details and planned AI tools.' }]);
+  const [chatKnowledge, setChatKnowledge] = useState(null);
+  const [knowledgeLoading, setKnowledgeLoading] = useState(false);
+  const knowledgePromiseRef = React.useRef(null);
   const messagesRef = React.useRef(null);
   const inputRef = React.useRef(null);
+
+  const loadKnowledge = React.useCallback(() => {
+    if (!knowledgePromiseRef.current) {
+      setKnowledgeLoading(true);
+      knowledgePromiseRef.current = import('./chatbot-knowledge.js')
+        .then(module => {
+          setChatKnowledge(module);
+          return module;
+        })
+        .catch(error => {
+          knowledgePromiseRef.current = null;
+          throw error;
+        })
+        .finally(() => setKnowledgeLoading(false));
+    }
+    return knowledgePromiseRef.current;
+  }, []);
+
+  useEffect(() => {
+    if (open) loadKnowledge().catch(error => console.warn('BeeYonix chat knowledge could not be loaded:', error));
+  }, [open, loadKnowledge]);
 
   useEffect(() => {
     if (open) {
@@ -275,11 +299,17 @@ function ChatBotWidget() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  const ask = question => {
+  const ask = async question => {
     const text = String(question || '').trim();
     if (!text) return;
-    setMessages(current => [...current, { role: 'user', text }, { role: 'assistant', text: getChatKnowledgeAnswer(text) }]);
     setInput('');
+    try {
+      const module = await loadKnowledge();
+      setMessages(current => [...current, { role: 'user', text }, { role: 'assistant', text: module.getChatKnowledgeAnswer(text) }]);
+    } catch (error) {
+      console.warn('BeeYonix chat answer unavailable:', error);
+      setMessages(current => [...current, { role: 'user', text }, { role: 'assistant', text: 'I could not load the website help content just now. Please contact BeeYonix directly for assistance.' }]);
+    }
   };
   const handleSubmit = event => { event.preventDefault(); ask(input); };
 
@@ -295,7 +325,7 @@ function ChatBotWidget() {
           {message.role === 'assistant' && <span className="bx-chat-message-icon" aria-hidden="true"><Sparkles size={13}/></span>}
           <p>{renderChatAnswer(message.text)}</p>
         </div>)}
-        {messages.length === 1 && <div className="bx-chatbot-suggestions"><span>Popular questions</span>{CHAT_KNOWLEDGE_BASE.filter(entry => entry.featured).slice(0, 5).map(entry => <button type="button" key={entry.question} onClick={() => ask(entry.question)}>{entry.question}<ArrowUpRight size={13}/></button>)}</div>}
+        {messages.length === 1 && <div className="bx-chatbot-suggestions"><span>Popular questions</span>{chatKnowledge?.CHAT_KNOWLEDGE_BASE?.filter(entry => entry.featured).slice(0, 5).map(entry => <button type="button" key={entry.question} onClick={() => ask(entry.question)}>{entry.question}<ArrowUpRight size={13}/></button>)}{knowledgeLoading && <small>Loading suggestions…</small>}</div>}
       </div>
       <div className="bx-chatbot-footer">
         <Link to="/contact" onClick={() => setOpen(false)} className="bx-chatbot-contact">Need a personal answer? Contact us <ArrowUpRight size={14}/></Link>
@@ -378,17 +408,7 @@ function HomeHeroVisual() {
 }
 
 function Home({openEnquiry}) {
-  const [playHeroVideo, setPlayHeroVideo] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)');
-    const update = () => {
-      const saveData = Boolean(navigator.connection?.saveData);
-      setPlayHeroVideo(media.matches && !saveData);
-    };
-    update();
-    media.addEventListener?.('change', update);
-    return () => media.removeEventListener?.('change', update);
-  }, []);
+  const playHeroVideo = useDesktopMotionVideo();
   return <>
   <section className="home-hero" id="top">
     {playHeroVideo && <video className="home-hero-video" autoPlay muted loop playsInline preload="none" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>}
@@ -470,7 +490,7 @@ function ResourceHeroVisual({ variant }) {
       <g fill="none" stroke="#ffdf00" strokeOpacity=".31"><circle cx="300" cy="230" r="139"/><circle cx="300" cy="230" r="181" strokeDasharray="3 9" className="resource-orbit-spin"/><circle cx="300" cy="230" r="213" strokeOpacity=".17"/></g>
       <g className="resource-signal-dots" fill="#ffdf00"><circle cx="112" cy="91" r="4"/><circle cx="488" cy="94" r="4"/><circle cx="491" cy="373" r="4"/><circle cx="110" cy="374" r="4"/><circle cx="300" cy="38" r="4"/><circle cx="300" cy="430" r="4"/></g>
     </svg>
-    <div className="resource-hero-core"><span className="resource-core-mark"><img src="/assets/images/beeyonix-mark.png" alt=""/></span><b>BeeYonix</b><small>{config.core}</small><span className="resource-core-bars"><i/><i/><i/><i/><i/><i/></span></div>
+    <div className="resource-hero-core"><span className="resource-core-mark"><img src="/assets/images/beeyonix-mark.webp" alt=""/></span><b>BeeYonix</b><small>{config.core}</small><span className="resource-core-bars"><i/><i/><i/><i/><i/><i/></span></div>
     {config.nodes.map((node,index)=>{const Icon=node.icon;return <div className={`resource-hero-node resource-node-${index+1}`} key={node.title}><span><Icon size={17}/></span><div><b>{node.title}</b><small>{node.text}</small></div></div>;})}
     <div className="resource-hero-caption"><span className="resource-caption-icon"><Sparkles size={16}/></span><div><b>{config.summary}</b><small>{config.note}</small></div></div>
   </div>;
@@ -520,7 +540,7 @@ const servicePages = {
 };
 function ServicePage({slug,page,openEnquiry}) { return <ServiceExperience slug={slug} page={page} openEnquiry={openEnquiry}/>; }
 
-function Roadmap({openEnquiry}) { return <><ResourceHero variant="roadmap" current="Product Roadmap" eyebrow="PRODUCT ROADMAP · TWO STAGES" title="BeeYonix product roadmap." highlight="Built in clear stages." text="Explore the BeeYonix product roadmap: begin with custom application and website services, then validate an in-house software and AI product ecosystem in deliberate stages." openEnquiry={openEnquiry} primaryLabel="Discuss Stage 1 Services" secondaryLabel="Explore AI Tools" secondaryTo="/ai-tools" points={['Client services first','AI product concepts in planning']}/><ResourceSchema path="/roadmap" title="BeeYonix Product Roadmap | Stage 1 Services & Stage 2 AI Products" description="Explore the BeeYonix product roadmap: current custom application and website services, followed by planned in-house software and AI product concepts."/><section className="sec"><div className="shell"><Reveal><SectionIntro eyebrow="TWO CONNECTED STAGES" title="A deliberate sequence, not everything at once." text="Stage 1 establishes service delivery and customer understanding. Stage 2 is the planned transition into a suite of in-house software products."/></Reveal><div className="roadmap-line"><Reveal className="roadmap-stage active"><div className="stage-head"><span className="stage-number">01</span><span className="stage-state"><i/> Current focus</span></div><div className="stage-main"><Eyebrow>STAGE 1</Eyebrow><h3>Client services & digital delivery</h3><p>Design and build for client requirements while establishing a repeatable process for discovery, UX, development, launch and support.</p><div className="stage-service-list">{services.slice(0,5).map(s=><Link key={s.slug} to={s.slug}><Check size={14}/>{s.title}<ArrowUpRight size={13}/></Link>)}</div></div></Reveal><Reveal className="roadmap-stage planned"><div className="stage-head"><span className="stage-number">02</span><span className="stage-state planned-state"><i/> Planned</span></div><div className="stage-main"><Eyebrow>STAGE 2</Eyebrow><h3>In-house apps & AI products</h3><p>Publish a product catalogue and launch applications as they become ready. Product signup, trial, sign-in, dashboard and settings experiences would follow each release.</p><div className="planned-product-list">{toolIdeas.map(t=><div key={t.title}><span className="planned-icon"><t.icon size={17}/></span><span><b>{t.title}</b><small>Planned product direction</small></span><span className="status-pill"><i/>Planned</span></div>)}<div><span className="planned-icon"><Database size={17}/></span><span><b>CRM & Inventory applications</b><small>Future software categories</small></span><span className="status-pill"><i/>Concept</span></div></div><p className="stage-footnote">Illustrative roadmap only. No product signup or application dashboard is live yet.</p></div></Reveal></div></div></section><section className="sec mist"><div className="shell bx-architecture-grid"><Reveal><Eyebrow>FUTURE PRODUCT EXPERIENCE</Eyebrow><h2 className="sec-head">One product directory. Purpose-built workspaces.</h2><p className="lead">The Stage 2 concept is a product directory that leads customers into the workspace they choose. Individual app routes and account flows will be designed when each product is approved for development.</p><div className="bx-checklist"><div><span><Check size={15}/></span>Product directory / apps catalogue</div><div><span><Check size={15}/></span>Product detail and plan information</div><div><span><Check size={15}/></span>Signup, trial and sign-in flows</div><div><span><Check size={15}/></span>Account dashboard and settings</div></div></Reveal><Reveal><div className="app-directory-mock"><div className="app-dir-top"><div className="app-dir-brand"><img src="/assets/images/beeyonix-mark.png" alt=""/><span>BeeYonix <small>PRODUCTS</small></span></div><span className="preview-label">ROADMAP PREVIEW</span></div><h3>Tools that help work move.</h3><p>Purpose-built apps for everyday business problems.</p><div className="app-dir-search"><Search size={15}/>Search planned products</div><div className="app-dir-cards">{[['AI Lead Recovery','Leads',MessageCircle],['Tender Intelligence','Research',Search],['AI Compliance','Compliance',ShieldCheck],['CRM Workspace','Sales',Database]].map(([t,tag,I])=><div key={t}><span className="app-dir-ico"><I size={17}/></span><b>{t}</b><small>{tag}</small><span className="preview-soon">Planned</span></div>)}</div><div className="app-dir-bottom"><span><i/> Product concepts</span><span>Not yet available</span></div></div></Reveal></div></section><CTA openEnquiry={openEnquiry} title="Let’s make Stage 1 count and build Stage 2 with intent." text="For now, BeeYonix is accepting client requirements across websites, custom applications and digital delivery." button="Discuss Stage 1 Services"/></>; }
+function Roadmap({openEnquiry}) { return <><ResourceHero variant="roadmap" current="Product Roadmap" eyebrow="PRODUCT ROADMAP · TWO STAGES" title="BeeYonix product roadmap." highlight="Built in clear stages." text="Explore the BeeYonix product roadmap: begin with custom application and website services, then validate an in-house software and AI product ecosystem in deliberate stages." openEnquiry={openEnquiry} primaryLabel="Discuss Stage 1 Services" secondaryLabel="Explore AI Tools" secondaryTo="/ai-tools" points={['Client services first','AI product concepts in planning']}/><ResourceSchema path="/roadmap" title="BeeYonix Product Roadmap | Stage 1 Services & Stage 2 AI Products" description="Explore the BeeYonix product roadmap: current custom application and website services, followed by planned in-house software and AI product concepts."/><section className="sec"><div className="shell"><Reveal><SectionIntro eyebrow="TWO CONNECTED STAGES" title="A deliberate sequence, not everything at once." text="Stage 1 establishes service delivery and customer understanding. Stage 2 is the planned transition into a suite of in-house software products."/></Reveal><div className="roadmap-line"><Reveal className="roadmap-stage active"><div className="stage-head"><span className="stage-number">01</span><span className="stage-state"><i/> Current focus</span></div><div className="stage-main"><Eyebrow>STAGE 1</Eyebrow><h3>Client services & digital delivery</h3><p>Design and build for client requirements while establishing a repeatable process for discovery, UX, development, launch and support.</p><div className="stage-service-list">{services.slice(0,5).map(s=><Link key={s.slug} to={s.slug}><Check size={14}/>{s.title}<ArrowUpRight size={13}/></Link>)}</div></div></Reveal><Reveal className="roadmap-stage planned"><div className="stage-head"><span className="stage-number">02</span><span className="stage-state planned-state"><i/> Planned</span></div><div className="stage-main"><Eyebrow>STAGE 2</Eyebrow><h3>In-house apps & AI products</h3><p>Publish a product catalogue and launch applications as they become ready. Product signup, trial, sign-in, dashboard and settings experiences would follow each release.</p><div className="planned-product-list">{toolIdeas.map(t=><div key={t.title}><span className="planned-icon"><t.icon size={17}/></span><span><b>{t.title}</b><small>Planned product direction</small></span><span className="status-pill"><i/>Planned</span></div>)}<div><span className="planned-icon"><Database size={17}/></span><span><b>CRM & Inventory applications</b><small>Future software categories</small></span><span className="status-pill"><i/>Concept</span></div></div><p className="stage-footnote">Illustrative roadmap only. No product signup or application dashboard is live yet.</p></div></Reveal></div></div></section><section className="sec mist"><div className="shell bx-architecture-grid"><Reveal><Eyebrow>FUTURE PRODUCT EXPERIENCE</Eyebrow><h2 className="sec-head">One product directory. Purpose-built workspaces.</h2><p className="lead">The Stage 2 concept is a product directory that leads customers into the workspace they choose. Individual app routes and account flows will be designed when each product is approved for development.</p><div className="bx-checklist"><div><span><Check size={15}/></span>Product directory / apps catalogue</div><div><span><Check size={15}/></span>Product detail and plan information</div><div><span><Check size={15}/></span>Signup, trial and sign-in flows</div><div><span><Check size={15}/></span>Account dashboard and settings</div></div></Reveal><Reveal><div className="app-directory-mock"><div className="app-dir-top"><div className="app-dir-brand"><img src="/assets/images/beeyonix-mark.webp" alt=""/><span>BeeYonix <small>PRODUCTS</small></span></div><span className="preview-label">ROADMAP PREVIEW</span></div><h3>Tools that help work move.</h3><p>Purpose-built apps for everyday business problems.</p><div className="app-dir-search"><Search size={15}/>Search planned products</div><div className="app-dir-cards">{[['AI Lead Recovery','Leads',MessageCircle],['Tender Intelligence','Research',Search],['AI Compliance','Compliance',ShieldCheck],['CRM Workspace','Sales',Database]].map(([t,tag,I])=><div key={t}><span className="app-dir-ico"><I size={17}/></span><b>{t}</b><small>{tag}</small><span className="preview-soon">Planned</span></div>)}</div><div className="app-dir-bottom"><span><i/> Product concepts</span><span>Not yet available</span></div></div></Reveal></div></section><CTA openEnquiry={openEnquiry} title="Let’s make Stage 1 count and build Stage 2 with intent." text="For now, BeeYonix is accepting client requirements across websites, custom applications and digital delivery." button="Discuss Stage 1 Services"/></>; }
 
 function About({openEnquiry}) { return <AboutPage openEnquiry={openEnquiry}/>; }
 

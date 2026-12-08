@@ -801,9 +801,60 @@
 }
 /* Keep long below-the-fold sections from competing with initial mobile rendering. */
 @media (max-width: 767px) {
-  .bx-intro-section, .bx-services-section, .bx-feature-section, .bx-ai-section, .bx-process-section, .bx-audience-section, .trustpilot-invite { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+  .bx-intro-section, .bx-services-section, .bx-feature-section, .bx-ai-section, .bx-process-section, .bx-audience-section, .bx-cta, .trustpilot-invite { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 }
 
 
 /* Keep route code-split fallback compact and avoid a blank viewport during chunk fetches. */
 .route-loading{min-height:42vh;display:grid;place-items:center;padding:32px;color:#596273;font:500 14px/1.5 system-ui,-apple-system,sans-serif}
+
+/* Mobile rendering budget: keep animated decorative artwork static and avoid
+   costly blur/filter surfaces while leaving the desktop presentation intact. */
+@media (max-width: 899px) {
+  .resource-line-flow,
+  .resource-orbit-spin,
+  .resource-signal-dots,
+  .resource-hero-core,
+  .resource-hero-node,
+  .sxp-visual-glow,
+  .sxp-visual-lines g,
+  .sxp-visual-orbit,
+  .sxp-visual-core,
+  .sxp-node,
+  .sxp-index-ring,
+  .sxp-index-core,
+  .sxp-index-node,
+  .sxp-art-window,
+  .sxp-art-track i,
+  .sxp-final-orbit,
+  .ait-wire-flow,
+  .ait-orbit,
+  .ait-signal-dots,
+  .ait-node,
+  .ait-scroll-cue span::after,
+  .contact-orbit-spin,
+  .contact-orbit-flow,
+  .contact-orbit-pulses circle,
+  .contact-node {
+    animation: none !important;
+  }
+
+  .resource-hero-node,
+  .resource-hero-caption,
+  .sxp-node,
+  .sxp-visual-caption,
+  .sxp-index-node,
+  .ait-node,
+  .ait-flow-card,
+  .contact-node {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .resource-signal-dots,
+  .ait-signal-dots,
+  .contact-orbit-pulses circle {
+    filter: none !important;
+  }
+}
+

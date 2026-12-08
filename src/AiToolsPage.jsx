@@ -6,6 +6,7 @@ import {
   Network, Search, ShieldCheck, Sparkles, Workflow
 } from 'lucide-react';
 import './ai-tools-page.css';
+import { useDesktopMotionVideo } from './performance.js';
 
 const plannedProducts = [
   {
@@ -101,7 +102,7 @@ function ProductNetwork() {
         </g>
       </svg>
       <div className="ait-network-core">
-        <span className="ait-core-icon"><img src="/assets/images/beeyonix-mark.png" alt="" /></span>
+        <span className="ait-core-icon"><img src="/assets/images/beeyonix-mark.webp" alt="" /></span>
         <b>BeeYonix <em>AI</em></b>
         <small>Product concepts</small>
         <span className="ait-core-state"><i /> ROADMAP STAGE</span>
@@ -141,6 +142,7 @@ function FAQItem({ item, index, open, onToggle }) {
 }
 
 export default function AiToolsPage({ openEnquiry }) {
+  const playHeroVideo = useDesktopMotionVideo();
   const [openFaq, setOpenFaq] = useState(0);
   const schema = {
     '@context': 'https://schema.org',
@@ -190,9 +192,9 @@ export default function AiToolsPage({ openEnquiry }) {
     <div className="ait-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="ait-hero" aria-labelledby="ait-hero-title">
-        <video className="ait-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/assets/images/beeyonix-hero-poster.webp" aria-hidden="true">
+        {playHeroVideo && <video className="ait-hero-video" autoPlay muted loop playsInline preload="none" poster="/assets/images/beeyonix-hero-poster.webp" aria-hidden="true">
           <source src="/assets/images/beeyonix-hero.mp4" type="video/mp4" />
-        </video>
+        </video>}
         <div className="ait-hero-shade" />
         <div className="ait-hero-gridlines" />
         <div className="shell ait-hero-inner">

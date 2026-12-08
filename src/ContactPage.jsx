@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import ContactForm from './ContactForm.jsx';
 import './contact-page.css';
+import { useDesktopMotionVideo } from './performance.js';
 
 const PHONE = '6362638317';
 const PHONE_INTL = '+916362638317';
@@ -53,7 +54,7 @@ function ContactHeroVisual() {
         <g fill="#fff" opacity=".68"><circle cx="70" cy="75" r="1.6"/><circle cx="543" cy="250" r="1.8"/><circle cx="416" cy="70" r="1.5"/><circle cx="149" cy="421" r="1.7"/></g>
       </svg>
       <div className="contact-orbit-core">
-        <div className="contact-core-mark"><img src="/assets/images/beeyonix-mark.png" alt="" /></div>
+        <div className="contact-core-mark"><img src="/assets/images/beeyonix-mark.webp" alt="" /></div>
         <b>BeeYonix</b>
         <small>Let's move your idea forward</small>
         <span className="contact-core-bars"><i/><i/><i/><i/><i/></span>
@@ -127,12 +128,13 @@ function ContactSchema() {
 }
 
 function ContactPage({ openEnquiry }) {
+  const playHeroVideo = useDesktopMotionVideo();
   return <>
     <ContactSchema />
     <section className="home-hero bx-contact-hero" id="contact-top">
-      <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp">
+      {playHeroVideo && <video className="home-hero-video" autoPlay muted loop playsInline preload="none" aria-hidden="true" poster="/assets/images/beeyonix-hero-poster.webp">
         <source src="/assets/images/beeyonix-hero.mp4" type="video/mp4" />
-      </video>
+      </video>}
       <div className="home-hero-shade" aria-hidden="true"/>
       <div className="home-hero-gridlines" aria-hidden="true"/>
       <div className="shell home-hero-grid bx-contact-hero-grid">

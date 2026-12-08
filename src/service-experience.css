@@ -249,3 +249,6 @@
 @media(prefers-reduced-motion:reduce){
   .sxp-hero-video{display:none}.sxp-visual-glow,.sxp-visual-lines g,.sxp-visual-orbit,.sxp-visual-core,.sxp-node,.sxp-board,.sxp-board-metrics i::after,.sxp-chart-bars i,.sxp-process-track i,.sxp-index-ring,.sxp-index-core,.sxp-index-node,.sxp-art-window,.sxp-art-track i,.sxp-final-orbit{animation:none!important;transition:none!important}
 }
+
+/* Static poster fallback; decorative motion video is requested on desktop only. */
+.sxp-hero{background-image:url('/assets/images/beeyonix-hero-poster.webp');background-size:cover;background-position:center;}

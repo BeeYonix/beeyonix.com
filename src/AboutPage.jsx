@@ -80,7 +80,7 @@ function HeroNetwork() {
       <g className="ab-art-points" fill="#ffdf00"><circle cx="120" cy="100" r="4"/><circle cx="490" cy="90" r="4"/><circle cx="510" cy="370" r="4"/><circle cx="125" cy="390" r="4"/><circle cx="310" cy="39" r="4"/></g>
       <g transform="translate(310 250)"><circle r="91" fill="#0a1019" fillOpacity=".74" stroke="#ffdf00" strokeOpacity=".28"/><circle r="75" fill="none" stroke="#fff" strokeOpacity=".12"/><circle r="108" fill="none" stroke="#ffdf00" strokeOpacity=".17" strokeDasharray="3 7"/></g>
     </svg>
-    <div className="ab-art-core"><img src="/assets/images/beeyonix-mark.png" width="110" height="110" alt=""/><span>BUILT WITH PURPOSE</span></div>
+    <div className="ab-art-core"><img src="/assets/images/beeyonix-mark.webp" width="110" height="110" alt=""/><span>BUILT WITH PURPOSE</span></div>
     <div className="ab-art-chip chip-one"><span className="ab-chip-dot"/><div><b>Custom apps</b><small>Built around your workflow</small></div></div>
     <div className="ab-art-chip chip-two"><span className="ab-chip-dot"/><div><b>Web experiences</b><small>Design · Develop · Launch</small></div></div>
     <div className="ab-art-chip chip-three"><span className="ab-chip-dot"/><div><b>AI product roadmap</b><small>Planned for the next stage</small></div></div>
@@ -123,7 +123,7 @@ function AboutSchema() {
         '@type': 'Organization',
         name: 'BeeYonix',
         url: 'https://beeyonix.com/',
-        logo: 'https://beeyonix.com/assets/images/beeyonix-logo-transparent.png',
+        logo: 'https://beeyonix.com/assets/images/beeyonix-logo-transparent.webp',
         email: EMAIL,
         telephone: '+91-6362638317',
         sameAs: [LINKEDIN_URL, INSTAGRAM_URL]
@@ -239,7 +239,7 @@ export default function AboutPage({ openEnquiry }) {
 
     <section className="ab-section" id="the-bee-concept">
       <div className="shell ab-brand-story">
-        <div className="ab-honey-visual rv" aria-hidden="true"><div className="ab-honey-grid">{Array.from({length:19},(_,index)=><span key={index} className={`hex hex-${index+1}`}/>)}</div><div className="ab-honey-center"><img src="/assets/images/beeyonix-mark.png" alt=""/><span>FOCUS · CONNECTION · PROGRESS</span></div><div className="ab-honey-orbit"/></div>
+        <div className="ab-honey-visual rv" aria-hidden="true"><div className="ab-honey-grid">{Array.from({length:19},(_,index)=><span key={index} className={`hex hex-${index+1}`}/>)}</div><div className="ab-honey-center"><img src="/assets/images/beeyonix-mark.webp" alt=""/><span>FOCUS · CONNECTION · PROGRESS</span></div><div className="ab-honey-orbit"/></div>
         <div className="rv"><Eyebrow>THE IDEA BEHIND THE NAME</Eyebrow><h2 className="ab-section-title">A little like a bee: purposeful, connected, always building.</h2><p className="ab-lead">The BeeYonix name draws inspiration from the honey bee, a symbol of focus, coordinated effort and steady progress.</p><p className="ab-body-copy">That idea shapes the brand and how we approach digital work. Every part of a solution should have a purpose. The pieces should work together. And the result should give a business a useful foundation to build on.</p><div className="ab-brand-pill-row"><span><Target size={15}/> Purpose</span><span><Network size={15}/> Connection</span><span><Rocket size={15}/> Progress</span></div></div>
       </div>
     </section>

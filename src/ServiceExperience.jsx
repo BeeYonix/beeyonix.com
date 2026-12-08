@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import './service-experience.css';
 import ContactForm from './ContactForm.jsx';
+import { useDesktopMotionVideo } from './performance.js';
 
 const SERVICE_CONTENT = {
   '/custom-apps': {
@@ -316,6 +317,7 @@ function ServiceFAQ({ items }) {
 }
 
 export function ServiceExperience({ slug, page, openEnquiry }) {
+  const playHeroVideo = useDesktopMotionVideo();
   const detail = SERVICE_CONTENT[slug];
   const Icon = page.icon || Code2;
   const defaultFormService = ({ '/custom-apps': 'Custom Application Development', '/websites': 'Website Design & Development', '/low-code-websites': 'WordPress / Shopify Website', '/maintenance-websites': 'Website Maintenance / Landing Page', '/hosting': 'Hosting & Deployment' })[slug] || ''; 
@@ -344,7 +346,7 @@ export function ServiceExperience({ slug, page, openEnquiry }) {
   if (!detail) return null;
   return <>
     <section className="sxp-hero">
-      <video className="sxp-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/assets/images/beeyonix-hero-poster.webp" aria-hidden="true"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>
+      {playHeroVideo && <video className="sxp-hero-video" autoPlay muted loop playsInline preload="none" poster="/assets/images/beeyonix-hero-poster.webp" aria-hidden="true"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>}
       <div className="sxp-hero-overlay"/><div className="sxp-hero-gridlines"/>
       <div className="shell sxp-hero-inner">
         <div className="sxp-hero-copy rv"><Crumb current={page.current}/><Eyebrow light>{detail.eyebrow}</Eyebrow><h1>{detail.h1}</h1><p className="sxp-hero-sub">{detail.intro}</p>
@@ -380,6 +382,7 @@ export function ServiceExperience({ slug, page, openEnquiry }) {
 }
 
 export function ServicesLanding({ services, openEnquiry }) {
+  const playHeroVideo = useDesktopMotionVideo();
   useEffect(() => {
     const canonical = 'https://beeyonix.com/services';
     const currentServices = services.filter((item) => item.slug !== '/ai-tools');
@@ -419,7 +422,7 @@ export function ServicesLanding({ services, openEnquiry }) {
     ['04', 'Launch & hand over', 'Check agreed release requirements and document the next steps.'],
   ];
   return <>
-    <section className="sxp-hero sxp-index-hero"><video className="sxp-hero-video" autoPlay muted loop playsInline preload="metadata" poster="/assets/images/beeyonix-hero-poster.webp" aria-hidden="true"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video><div className="sxp-hero-overlay"/><div className="sxp-hero-gridlines"/><div className="shell sxp-hero-inner"><div className="sxp-hero-copy rv"><nav className="sxp-crumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><span aria-current="page">Services</span></nav><Eyebrow light>STAGE 1 · CLIENT SERVICES</Eyebrow><h1>Digital services designed around the way your business works.</h1><p className="sxp-hero-sub">From custom applications and business websites to content-managed platforms, maintenance and deployment, BeeYonix helps turn requirements into practical digital experiences.</p><div className="sxp-hero-actions"><button className="sxp-btn sxp-btn-yellow" onClick={openEnquiry}>Discuss Your Project <ArrowRight size={17}/></button><Link className="sxp-btn sxp-btn-outline" to="/work">See Our Approach <ArrowUpRight size={16}/></Link></div><div className="sxp-proof-row"><span><Check size={14}/>Requirements-led</span><span><Check size={14}/>Responsive by design</span><span><Check size={14}/>Clear handover</span></div></div><div className="rv"><div className="sxp-index-visual"><div className="sxp-index-ring ring-a"/><div className="sxp-index-ring ring-b"/><div className="sxp-index-core"><img src="/assets/images/beeyonix-mark.png" alt=""/><b>Digital delivery</b><small>One clear direction</small></div>{services.slice(0,5).map((s,i)=>{ const I=s.icon; return <div key={s.slug} className={`sxp-index-node idx-node-${i+1}`}><span><I size={16}/></span><div><b>{s.title}</b><small>{s.tags?.[0] || 'Built around requirements'}</small></div></div>; })}</div></div></div><div className="sxp-hero-foot"><div className="shell"><span><i/>BEEYONIX · DIGITAL SERVICES</span><span>Custom applications · Websites · Deployment</span><span>Stage 2 AI products are in planning.</span></div></div></section>
+    <section className="sxp-hero sxp-index-hero">{playHeroVideo && <video className="sxp-hero-video" autoPlay muted loop playsInline preload="none" poster="/assets/images/beeyonix-hero-poster.webp" aria-hidden="true"><source src="/assets/images/beeyonix-hero.mp4" type="video/mp4"/></video>}<div className="sxp-hero-overlay"/><div className="sxp-hero-gridlines"/><div className="shell sxp-hero-inner"><div className="sxp-hero-copy rv"><nav className="sxp-crumb" aria-label="Breadcrumb"><Link to="/">Home</Link><span>/</span><span aria-current="page">Services</span></nav><Eyebrow light>STAGE 1 · CLIENT SERVICES</Eyebrow><h1>Digital services designed around the way your business works.</h1><p className="sxp-hero-sub">From custom applications and business websites to content-managed platforms, maintenance and deployment, BeeYonix helps turn requirements into practical digital experiences.</p><div className="sxp-hero-actions"><button className="sxp-btn sxp-btn-yellow" onClick={openEnquiry}>Discuss Your Project <ArrowRight size={17}/></button><Link className="sxp-btn sxp-btn-outline" to="/work">See Our Approach <ArrowUpRight size={16}/></Link></div><div className="sxp-proof-row"><span><Check size={14}/>Requirements-led</span><span><Check size={14}/>Responsive by design</span><span><Check size={14}/>Clear handover</span></div></div><div className="rv"><div className="sxp-index-visual"><div className="sxp-index-ring ring-a"/><div className="sxp-index-ring ring-b"/><div className="sxp-index-core"><img src="/assets/images/beeyonix-mark.webp" alt=""/><b>Digital delivery</b><small>One clear direction</small></div>{services.slice(0,5).map((s,i)=>{ const I=s.icon; return <div key={s.slug} className={`sxp-index-node idx-node-${i+1}`}><span><I size={16}/></span><div><b>{s.title}</b><small>{s.tags?.[0] || 'Built around requirements'}</small></div></div>; })}</div></div></div><div className="sxp-hero-foot"><div className="shell"><span><i/>BEEYONIX · DIGITAL SERVICES</span><span>Custom applications · Websites · Deployment</span><span>Stage 2 AI products are in planning.</span></div></div></section>
 
     <section className="sxp-index-services"><div className="shell"><div className="sxp-section-heading rv"><Eyebrow>OUR SERVICES</Eyebrow><h2>Choose a starting point. Build around the real requirement.</h2><p>Explore our current service areas. If your project spans multiple areas, describe the overall goal and we can discuss how the pieces fit together.</p></div><div className="sxp-index-list">{services.map((s, i) => { const I=s.icon; const d=descriptions[s.slug] || [s.title.toUpperCase(),s.title,s.desc]; return <article className={`sxp-index-service ${i%2?'reverse':''} rv`} key={s.slug}><div className="sxp-index-service-art"><div className="sxp-art-grid"/><div className="sxp-art-window"><div className="sxp-art-window-top"><i/><i/><i/><span>{String(i+1).padStart(2,'0')} / SERVICE</span></div><div className="sxp-art-window-main"><div className="sxp-art-window-mark"><I size={25}/></div><div className="sxp-art-lines"><i/><i/><i/></div><div className="sxp-art-mini-panels"><span/><span/><span/></div><div className="sxp-art-track"><i style={{'--fill':`${64+i*6}%`}}/></div></div></div><span className="sxp-art-float float-l">{d[0]}</span><span className="sxp-art-float float-r"><Check size={13}/> Scope-led</span></div><div className="sxp-index-service-copy"><span className="sxp-index-kicker">{d[0]}</span><h3>{d[1]}</h3><p>{d[2]}</p><div className="sxp-index-tags">{s.tags?.map(t=><span key={t}>{t}</span>)}</div><div className="sxp-index-actions"><Link className="sxp-text-link" to={s.slug}>Explore this service <ArrowRight size={16}/></Link><button type="button" onClick={openEnquiry}>Discuss a requirement <ArrowUpRight size={15}/></button></div></div></article>; })}</div></div></section>
 
