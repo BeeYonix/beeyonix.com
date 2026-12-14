@@ -74,7 +74,7 @@
 .sxp-consult-card .bx-form .consent{margin-top:10px}
 .sxp-consult-card .bx-form .consent-label{align-items:flex-start;gap:8px;font-size:.64rem;line-height:1.55}
 .sxp-consult-card .bx-form .consent-label input{margin-top:2px;flex:0 0 14px;width:14px;height:14px}
-.sxp-consult-card .bx-form .recaptcha-terms,.sxp-consult-card .bx-form .form-note{font-size:.59rem;line-height:1.5}
+.sxp-consult-card .bx-form .form-note{font-size:.59rem;line-height:1.5}
 .sxp-consult-card .bx-form .form-submit{width:100%;justify-content:center;margin-top:13px;padding:12px 14px;font-size:.76rem}
 .sxp-consult-card .bx-form .form-error{font-size:.69rem;line-height:1.45}
 .sxp-consult-card .form-success{position:relative;z-index:1}

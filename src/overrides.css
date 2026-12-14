@@ -201,11 +201,8 @@
 .quick-rail a+a{border-top:1px solid rgba(255,255,255,.12)}
 .quick-rail a:hover{background:#f3cf00;color:#141820}.quick-rail .rail-whatsapp:hover{background:#21c66b;color:#fff}
 .quick-rail svg{display:block}
-.recaptcha-terms{margin:-2px 0 8px;font-size:.69rem;line-height:1.45;color:#777}
-.recaptcha-terms a{text-decoration:underline;text-underline-offset:2px}
 .form-submit:disabled{opacity:.7;cursor:wait;transform:none}
 .form-wa-continue{margin:12px 0 4px}
-.grecaptcha-badge{z-index:300!important}
 
 @media(min-width:1400px){
   .home-hero{min-height:580px}

@@ -5,3 +5,4 @@ dist/
 !.env.example
 .tsupgrader/
 .DS_Store
+.vercel/
