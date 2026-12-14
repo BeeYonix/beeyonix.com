@@ -308,7 +308,10 @@ function BlogEditor() {
     let active = true;
     (async () => {
       try {
-        const rows = await selectRows('blog_posts', { select: '*', id: `eq.${id}`, limit: '1' });
+        // Keep this in sync with the blog_posts schema. Selecting every column
+        // makes the whole editor fail if the database has an unrelated or
+        // legacy column with a type PostgREST cannot serialize.
+        const rows = await selectRows('blog_posts', { select: 'id,title,slug,excerpt,content_html,category,author,status,published_at,seo_title,meta_description,primary_keyword,secondary_keywords,canonical_url,cover_image_url,cover_image_alt,faqs,schema_mode,custom_schema,reading_minutes', id: `eq.${id}`, limit: '1' });
         if (!rows?.[0]) throw new Error('This blog post could not be found.');
         if (active) {
           const next = { ...EMPTY_BLOG, ...rows[0], published_at: localDateTime(rows[0].published_at), secondary_keywords: (rows[0].secondary_keywords || []).join(', '), faqs: Array.isArray(rows[0].faqs) ? rows[0].faqs : [] };
