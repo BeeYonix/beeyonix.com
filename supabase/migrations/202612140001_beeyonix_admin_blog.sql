@@ -144,6 +144,9 @@ for delete to authenticated using (public.is_beeyonix_admin());
 -- Minimal grants: the RLS policies above remain the authority for every row.
 grant select on public.admin_users to authenticated;
 grant select, update, delete on public.enquiries to authenticated;
+-- Vercel's server-only Supabase secret key uses service_role. It only needs
+-- INSERT to accept enquiries; RLS stays enabled and public roles remain denied.
+grant insert on public.enquiries to service_role;
 grant select on public.blog_posts to anon, authenticated;
 grant insert, update, delete on public.blog_posts to authenticated;
 
