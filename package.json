@@ -7,18 +7,20 @@
     "dev": "vite",
     "build": "vite build && node scripts/generate-route-html.mjs",
     "preview": "vite preview",
-    "audit:static": "node scripts/audit-source.mjs"
+    "audit:static": "node scripts/audit-source.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "lucide-react": "1.54.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-router-dom": "7.18.4"
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "6.1.2",
     "typescript": "7.0.2",
-    "vite": "8.3.4"
+    "vite": "8.3.4",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -9,6 +9,18 @@ npm install
 npm run dev
 ```
 
+## Supabase setup
+
+The admin panel and public blog use Supabase directly. Before running the app, copy `.env.example` to `.env` and set:
+
+- `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for browser authentication, blog reads and admin operations.
+- `SUPABASE_URL` and `SUPABASE_SECRET_KEY` for the server-side enquiry endpoint. Keep the secret key server-only.
+- `VITE_RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` so verified enquiries can be saved.
+
+Run [`supabase/migrations/202612140001_beeyonix_admin_blog.sql`](./supabase/migrations/202612140001_beeyonix_admin_blog.sql) in the Supabase SQL Editor. Then create an Auth user and run [`supabase/provision-first-admin.example.sql`](./supabase/provision-first-admin.example.sql) after replacing the email placeholder. The `blog-media` storage bucket and row-level security policies are created by the migration.
+
+The admin login is available at `/admin/login`. It requires an active row in `public.admin_users`; the two modules are `/admin/enquiries` and `/admin/blog`.
+
 ## Build for production
 
 ```bash
