@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import {
-  ArrowLeft, ArrowRight, Bell, BookOpen, Check, ChevronDown, CircleHelp, Clock3, CloudUpload,
+  ArrowLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, CircleHelp, Clock3, CloudUpload,
   FileText, Filter, Inbox, ImagePlus, Link2, LoaderCircle, LogOut, Menu, MoreHorizontal,
   NotebookPen, Plus, Save, Search, Settings2, ShieldCheck, Trash2, Upload, X, Eye,
 } from 'lucide-react';
