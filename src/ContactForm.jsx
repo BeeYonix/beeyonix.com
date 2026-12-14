@@ -72,9 +72,11 @@ export default function ContactForm({ compact = false, defaultService = '', onSu
     setWhatsAppTarget(destination);
     setError('');
 
-    // Fail closed: do not submit a form or open a hand-off if reCAPTCHA has not been configured.
+    // If reCAPTCHA is not configured, offer the visitor a manual WhatsApp hand-off.
     if (!RECAPTCHA_SITE_KEY) {
-      setError('Secure enquiry verification is not configured yet. Please email contact@beeyonix.com or use the WhatsApp contact link.');
+      // Keep the enquiry usable while verification is unconfigured. This only
+      // prepares a WhatsApp hand-off; the visitor must review and send it there.
+      setStatus('whatsapp');
       return;
     }
 
