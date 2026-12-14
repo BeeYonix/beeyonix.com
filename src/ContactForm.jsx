@@ -37,7 +37,7 @@ async function submitVerifiedEnquiry(lead) {
   const token = await getRecaptchaToken('enquiry');
   const response = await fetch('/api/submit-enquiry', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ token, action: 'enquiry', lead })
+    body: JSON.stringify({ token, action: 'enquiry', lead, source_path: window.location.pathname || '/contact' })
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.ok) throw new Error(result.error || 'Verification failed. Please try again.');
