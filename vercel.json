@@ -1,6 +1,26 @@
 {
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/blog-sitemap"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/blog-page"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog-page?slug=:slug"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/admin-page"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/api/admin-page"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },
@@ -97,5 +117,16 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/blog-page.js": {
+      "includeFiles": "dist/index.html"
+    },
+    "api/blog-sitemap.js": {
+      "includeFiles": "dist/index.html"
+    },
+    "api/admin-page.js": {
+      "includeFiles": "dist/index.html"
+    }
+  }
 }
