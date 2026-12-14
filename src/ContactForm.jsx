@@ -6,13 +6,14 @@ import { trackContactInitiated } from './marketing.js';
 const EMAIL = 'contact@beeyonix.com';
 const SERVICE_OPTIONS = ['Custom Application Development','Website Design & Development','WordPress / Shopify Website','Website Maintenance / Landing Page','Hosting & Deployment','AI Tools / Automation','Other'];
 
-async function submitEnquiry(lead, companyWebsite) {
+async function submitEnquiry(lead) {
   const response = await fetch('/api/submit-enquiry', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ lead, company_website: companyWebsite, source_path: window.location.pathname || '/contact' })
+    body: JSON.stringify({ lead, source_path: window.location.pathname || '/contact' })
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result.ok) throw new Error(result.error || 'Your enquiry could not be sent. Please try again.');
+  if (result.delivery !== 'admin') throw new Error('We could not confirm that your enquiry was saved. Please try again or email contact@beeyonix.com.');
   return result;
 }
 
@@ -41,7 +42,7 @@ export default function ContactForm({ compact = false, defaultService = '', onSu
     setError('');
     setSubmitting(true);
     try {
-      await submitEnquiry({ name: cleanName, phone: cleanPhone, email: cleanEmail, service: cleanService, message: cleanMessage, consent: true }, d.company_website);
+      await submitEnquiry({ name: cleanName, phone: cleanPhone, email: cleanEmail, service: cleanService, message: cleanMessage, consent: true });
       trackContactInitiated(cleanService);
       setStatus('received');
       onSuccess?.();
@@ -60,6 +61,5 @@ export default function ContactForm({ compact = false, defaultService = '', onSu
     <div className="field full"><label className="sr-only" htmlFor={compact ? 'popup-email' : 'contact-email'}>Email Id *</label><input id={compact ? 'popup-email' : 'contact-email'} name="email" autoComplete="email" maxLength={254} type="email" placeholder="Email Id *" required/></div>
     <div className="field full"><label className="sr-only" htmlFor={compact ? 'popup-service' : 'contact-service'}>Service interested in *</label><select id={compact ? 'popup-service' : 'contact-service'} name="service" defaultValue={defaultService} required><option value="">Service Interested In *</option>{SERVICE_OPTIONS.map(x => <option key={x}>{x}</option>)}</select></div>
     <div className="field full"><label className="sr-only" htmlFor={compact ? 'popup-message' : 'contact-message'}>Tell us about your requirement *</label><textarea id={compact ? 'popup-message' : 'contact-message'} name="message" maxLength={5000} placeholder="Tell us about your requirement *" rows={compact ? 3 : 4} required/></div>
-    <div aria-hidden="true" style={{position:'absolute',left:'-10000px',top:'auto',width:1,height:1,overflow:'hidden'}}><label htmlFor={compact ? 'popup-company-website' : 'contact-company-website'}>Leave this field empty</label><input id={compact ? 'popup-company-website' : 'contact-company-website'} name="company_website" tabIndex={-1} autoComplete="off"/></div>
     </div><div className="consent"><label className="consent-label"><input type="checkbox" name="consent" required/><span><b>*</b> I accept the <Link to="/terms">Terms and Conditions</Link> and <Link to="/privacy-policy">Privacy Policy</Link>.</span></label></div>{error && <p className="err show form-error" role="alert">{error}</p>}<button className="btn btn-primary form-submit" type="submit" disabled={submitting}>{submitting ? 'Sending…' : <>Send Enquiry <ArrowRight size={17}/></>}</button><p className="form-note">Your enquiry is sent securely to the BeeYonix team.</p></form>;
 }

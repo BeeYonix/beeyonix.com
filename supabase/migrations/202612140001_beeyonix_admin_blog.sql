@@ -110,8 +110,9 @@ create policy admin_users_select_self on public.admin_users
 for select to authenticated
 using (user_id = auth.uid());
 
--- Enquiries: no anonymous table insert/select. The verified Vercel endpoint uses the
--- server-only secret key after reCAPTCHA validation. Only active admins can manage records.
+-- Enquiries: no anonymous table insert/select. The Vercel endpoint validates and
+-- throttles form submissions, then writes with a server-only Supabase secret key.
+-- Only active admins can read and manage records.
 drop policy if exists enquiries_admin_select on public.enquiries;
 create policy enquiries_admin_select on public.enquiries
 for select to authenticated using (public.is_beeyonix_admin());

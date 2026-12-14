@@ -48,8 +48,8 @@ async function storeEnquiryInSupabase(lead, sourcePath) {
   if (!response.ok) throw new Error(`Supabase enquiry storage failed (${response.status}).`);
 }
 
-// Best-effort per-instance throttling plus a form honeypot helps limit automated spam
-// without putting a challenge in the visitor's flow.
+// Best-effort per-instance throttling helps limit automated spam without
+// adding a challenge or hidden input to the visitor's form.
 const rateBuckets = new Map();
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 8;
@@ -73,10 +73,6 @@ export default async function handler(req, res) {
   }
 
   const body = parseBody(req.body);
-  // Silently accept bot submissions to the hidden field without storing them.
-  if (typeof body.company_website === 'string' && body.company_website.trim()) {
-    return res.status(200).json({ ok: true });
-  }
   if (isRateLimited(req)) return res.status(429).json({ ok: false, error: 'Too many enquiries were sent from this connection. Please try again in a few minutes.' });
 
   const check = validateLead(body.lead);
