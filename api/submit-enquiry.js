@@ -45,7 +45,18 @@ async function storeEnquiryInSupabase(lead, sourcePath) {
       status: 'new',
     }),
   });
-  if (!response.ok) throw new Error(`Supabase enquiry storage failed (${response.status}).`);
+  if (!response.ok) {
+    const responseText = await response.text().catch(() => '');
+    let detail = {};
+    try { detail = JSON.parse(responseText); } catch { /* Keep a short plain-text diagnostic below. */ }
+    const code = String(detail.code || 'unknown').slice(0, 40);
+    const message = String(detail.message || responseText || 'No response detail').replace(/[\r\n]+/g, ' ').slice(0, 180);
+    const keyKind = secretKey.startsWith('sb_secret_') ? 'secret-key' : secretKey.startsWith('sb_publishable_') ? 'publishable-key' : secretKey.startsWith('eyJ') ? 'legacy-jwt' : 'unknown-key-format';
+    const serverRef = new URL(url).hostname.split('.')[0];
+    const clientUrl = String(process.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
+    const clientRef = clientUrl ? new URL(clientUrl).hostname.split('.')[0] : '';
+    throw new Error(`Supabase enquiry storage failed (${response.status}; ${code}; ${keyKind}; server=${serverRef}; client-match=${Boolean(clientRef && clientRef === serverRef)}): ${message}`);
+  }
 }
 
 // Best-effort per-instance throttling helps limit automated spam without
