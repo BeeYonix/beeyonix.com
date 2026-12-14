@@ -20,9 +20,14 @@ for (const [file, content] of allSource) {
   }
   for (const match of content.matchAll(/from\s+['"](\.[^'"]+)['"]|import\s+['"](\.[^'"]+)['"]/g)) {
     const importPath = match[1] || match[2];
-    const target = path.resolve(srcDir, importPath);
-    try { await access(target); ok.push(`Local import ${file} → ${importPath}`); }
-    catch { issues.push(`Missing local import in ${file}: ${importPath}`); }
+    const target = path.resolve(path.dirname(path.join(srcDir, file)), importPath);
+    const candidates = [target, ...['.js', '.jsx', '.ts', '.tsx', '.css', '.json'].map(ext => `${target}${ext}`), path.join(target, 'index.js'), path.join(target, 'index.jsx')];
+    let found = false;
+    for (const candidate of candidates) {
+      try { await access(candidate); found = true; break; } catch { /* Check the next supported extension. */ }
+    }
+    if (found) ok.push(`Local import ${file} → ${importPath}`);
+    else issues.push(`Missing local import in ${file}: ${importPath}`);
   }
   for (const match of content.matchAll(/['"](\/assets\/[^'"]+)['"]/g)) {
     const asset = path.join(root, 'public', match[1].replace(/^\//, ''));
@@ -43,11 +48,18 @@ for (const required of ['id="root"', 'name="description"', 'rel="canonical"', 'a
   if (!html.includes(required)) issues.push(`index.html missing expected SEO/bootstrap marker: ${required}`);
   else ok.push(`index.html marker ${required}`);
 }
-const sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8');
+let sitemap = '';
+try { sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8'); } catch { /* This project now serves a dynamic sitemap through Vercel. */ }
+const dynamicSitemapSource = await readFile(path.join(root, 'api/blog-sitemap.js'), 'utf8').catch(() => '');
 for (const route of Object.keys(seoData)) {
   const routePath = route === '/' ? '/' : route;
-  if (!sitemap.includes(`https://www.beeyonix.com${routePath}`) && !sitemap.includes(`https://beeyonix.com${routePath}`)) issues.push(`Route missing from sitemap.xml: ${route}`);
+  if (sitemap) {
+    if (!sitemap.includes(`https://www.beeyonix.com${routePath}`) && !sitemap.includes(`https://beeyonix.com${routePath}`)) issues.push(`Route missing from sitemap.xml: ${route}`);
+  } else if (!dynamicSitemapSource.includes(`'${routePath}'`) && !dynamicSitemapSource.includes(`"${routePath}"`)) {
+    issues.push(`Route missing from dynamic sitemap route list: ${route}`);
+  }
 }
+if (!sitemap && dynamicSitemapSource.includes("'/blog'")) ok.push('Dynamic sitemap function includes published blog URLs.');
 const packageJson = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 if (Object.values({ ...packageJson.dependencies, ...packageJson.devDependencies }).some((v) => v === 'latest')) issues.push('At least one package dependency is still set to latest.');
 else ok.push('Dependencies are pinned to exact versions.');
