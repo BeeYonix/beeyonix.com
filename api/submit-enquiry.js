@@ -24,6 +24,33 @@ function validateLead(lead) {
   return { lead: { name, phone, email, service, message, consent } };
 }
 
+async function storeEnquiryInSupabase(lead, sourcePath) {
+  const url = String(process.env.SUPABASE_URL || '').replace(/\/$/, '');
+  const secretKey = process.env.SUPABASE_SECRET_KEY || '';
+  // Preserve the pre-existing WhatsApp / Google Forms hand-off until the new
+  // server-only Supabase secret is configured in the deployment environment.
+  if (!url || !secretKey) return { configured: false };
+  const response = await fetch(`${url}/rest/v1/enquiries`, {
+    method: 'POST',
+    headers: {
+      // sb_secret_* is an API key, not a JWT: keep it in apikey only.
+      apikey: secretKey,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
+    body: JSON.stringify({
+      name: lead.name, phone: lead.phone, email: lead.email, service: lead.service,
+      message: lead.message, consent: lead.consent, source_path: sourcePath || '/contact',
+      status: 'new',
+    }),
+  });
+  if (!response.ok) {
+    const body = await response.text().catch(() => '');
+    throw new Error(`Supabase enquiry storage failed (${response.status}): ${body.slice(0, 300)}`);
+  }
+  return { configured: true };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -57,6 +84,13 @@ export default async function handler(req, res) {
     const actionOk = captcha.action === action;
     if (!captcha.success || !scoreOk || !actionOk || !hostOk) {
       return res.status(403).json({ ok: false, error: 'Verification failed. Please try again.' });
+    }
+
+    try {
+      await storeEnquiryInSupabase(check.lead, typeof body.source_path === 'string' ? body.source_path.slice(0, 300) : '/contact');
+    } catch (storageError) {
+      console.error('BeeYonix enquiry database storage failed:', storageError);
+      return res.status(503).json({ ok: false, error: 'Your enquiry could not be saved just now. Please try again or contact BeeYonix on WhatsApp.' });
     }
 
     const responseUrl = process.env.GOOGLE_FORMS_RESPONSE_URL;
