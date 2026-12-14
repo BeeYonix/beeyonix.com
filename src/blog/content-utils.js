@@ -178,11 +178,12 @@ export function importMarkdown(markdown) {
   const notesMetaDescription = rawBody.match(/\*\*Meta description(?:\s*\([^)]*\))?:\*\*\s*(.+)/i)?.[1]?.trim() || '';
   const canonicalFromNotes = rawBody.match(/\*\*URL:\*\*\s*`?(https?:\/\/[^`\s]+)`?/i)?.[1]?.trim() || '';
   const quickAnswer = body.match(/^>\s*\*\*Quick answer:\*\*\s*(.+)$/im)?.[1]?.trim() || '';
+  const cleanExcerpt = quickAnswer.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
   const rawSlug = String(meta.slug || '').replace(/^\/?blog\//, '').replace(/^\//, '');
   return {
     title: String(meta.title || titleFromBody || '').trim(),
     slug: slugify(rawSlug || titleFromBody || meta.title || ''),
-    excerpt: quickAnswer.replace(/\*\*/g, '').slice(0, 500),
+    excerpt: cleanExcerpt.length > 220 ? `${cleanExcerpt.slice(0, 217).replace(/\s+\S*$/, '')}…` : cleanExcerpt,
     category: String(meta.category || 'General'),
     author: String(meta.author || 'BeeYonix Team'),
     published_at: meta.published ? `${meta.published}T09:00` : '',

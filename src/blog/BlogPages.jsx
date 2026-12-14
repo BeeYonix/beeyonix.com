@@ -2,11 +2,30 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Clock3, FileText } from 'lucide-react';
 import { isSupabaseConfigured, selectRows } from '../lib/supabase.js';
-import { formatBlogDate, sanitizeEditorHtml } from './content-utils.js';
+import { formatBlogDate, sanitizeEditorHtml, slugify } from './content-utils.js';
 import './blog.css';
 
 const LISTING_FIELDS = 'id,title,slug,excerpt,category,published_at,meta_description,cover_image_url,cover_image_alt';
 const ARTICLE_FIELDS = 'id,title,slug,excerpt,content_html,category,author,published_at,updated_at,seo_title,meta_description,canonical_url,cover_image_url,cover_image_alt,faqs,reading_minutes,primary_keyword,secondary_keywords,schema_mode,custom_schema';
+
+function prepareArticleContent(html = '') {
+  const clean = sanitizeEditorHtml(html);
+  if (typeof window === 'undefined' || !window.DOMParser) return { html: clean, headings: [] };
+  const doc = new DOMParser().parseFromString(`<div>${clean}</div>`, 'text/html');
+  const headings = [];
+  const used = new Set();
+  doc.body.firstElementChild?.querySelectorAll('h2,h3').forEach((heading) => {
+    const label = heading.textContent.trim();
+    const base = slugify(label) || 'section';
+    let id = base;
+    let suffix = 2;
+    while (used.has(id)) id = `${base}-${suffix++}`;
+    used.add(id);
+    heading.id = id;
+    headings.push({ id, label, level: Number(heading.tagName.slice(1)) });
+  });
+  return { html: doc.body.firstElementChild?.innerHTML || clean, headings };
+}
 
 function takeServerPayload(id) {
   if (typeof document === 'undefined') return null;
@@ -30,6 +49,7 @@ function setMeta(post, path) {
   set('meta[property="og:url"]', 'content', canonical);
   set('meta[property="og:type"]', 'content', 'article');
   set('meta[property="og:image"]', 'content', post.cover_image_url || 'https://www.beeyonix.com/assets/images/beeyonix-og.jpg');
+  set('meta[property="og:image:alt"]', 'content', post.cover_image_alt || post.title);
   const keywords = [post.primary_keyword, ...(Array.isArray(post.secondary_keywords) ? post.secondary_keywords : [])].filter(Boolean).join(', ');
   if (keywords) {
     let keywordMeta = document.querySelector('meta[name="keywords"]');
@@ -39,6 +59,9 @@ function setMeta(post, path) {
   set('meta[name="twitter:title"]', 'content', title);
   set('meta[name="twitter:description"]', 'content', description);
   set('meta[name="twitter:image"]', 'content', post.cover_image_url || 'https://www.beeyonix.com/assets/images/beeyonix-og.jpg');
+  set('meta[name="twitter:card"]', 'content', 'summary_large_image');
+  set('meta[property="article:published_time"]', 'content', post.published_at || '');
+  set('meta[property="article:modified_time"]', 'content', post.updated_at || post.published_at || '');
   set('meta[name="robots"]', 'content', 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1');
 }
 
@@ -114,6 +137,7 @@ export function BlogPostPage() {
   const [post, setPost] = useState(serverPost);
   const [loading, setLoading] = useState(!serverPost);
   const [error, setError] = useState('');
+  const articleContent = useMemo(() => prepareArticleContent(post?.content_html || ''), [post?.content_html]);
   const initialSlug = React.useRef(serverPost?.slug || '');
   useEffect(() => {
     if (initialSlug.current === slug) { initialSlug.current = ''; return; }
@@ -186,11 +210,12 @@ export function BlogPostPage() {
       <h1>{post.title}</h1>
       {post.excerpt && <p className="by-blog-article-excerpt">{post.excerpt}</p>}
       <p className="by-blog-author">By {post.author || 'BeeYonix Team'}</p>
+      <Link className="by-blog-hero-cta" to="/contact">Get a website project estimate <ArrowRight size={16}/></Link>
     </div></header>
     {post.cover_image_url && <div className="shell by-blog-cover"><img src={post.cover_image_url} alt={post.cover_image_alt || post.title}/></div>}
     <div className="shell by-blog-article-layout">
-      <div className="by-blog-article-body"><div dangerouslySetInnerHTML={{ __html: sanitizeEditorHtml(post.content_html || '') }}/>{visibleFaqs.length > 0 && <section className="by-blog-faqs"><h2>Frequently Asked Questions</h2>{visibleFaqs.map((faq, index) => <div className="by-blog-faq-item" key={`${index}-${faq.question}`}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}</div>
-      <aside className="by-blog-article-aside"><div><span className="by-blog-kicker">NEED A DIGITAL PARTNER?</span><h3>Let’s turn your idea into something useful.</h3><p>Talk to BeeYonix about your next website, application or digital project.</p><Link to="/contact">Discuss your project <ArrowRight size={16}/></Link></div></aside>
+      <div className="by-blog-article-body"><div className="by-blog-contents-card"><span className="by-blog-kicker">IN THIS GUIDE</span><nav aria-label="Article contents"><ol>{articleContent.headings.filter(item => item.level === 2).map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></nav></div><div className="by-blog-article-rich" dangerouslySetInnerHTML={{ __html: articleContent.html }}/>{visibleFaqs.length > 0 && <section className="by-blog-faqs"><h2>Frequently Asked Questions</h2>{visibleFaqs.map((faq, index) => <div className="by-blog-faq-item" key={`${index}-${faq.question}`}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}<section className="by-blog-inline-cta"><div><span className="by-blog-kicker">PLANNING A WEBSITE?</span><h2>Get a clear scope before you commit.</h2><p>Tell us what you’re building. We’ll help map the right approach, features and next steps for your budget.</p></div><Link to="/contact">Discuss your project <ArrowRight size={17}/></Link></section></div>
+      <aside className="by-blog-article-aside"><div><span className="by-blog-kicker">NEED A DIGITAL PARTNER?</span><h3>Let’s turn your idea into something useful.</h3><p>Talk with BeeYonix about a business website, ecommerce store or custom application.</p><Link to="/contact">Request a project estimate <ArrowRight size={16}/></Link><Link className="by-blog-aside-secondary" to="/websites">Explore website services <ArrowRight size={15}/></Link><Link className="by-blog-aside-secondary" to="/custom-apps">Explore custom apps <ArrowRight size={15}/></Link></div></aside>
     </div>
     <section className="by-blog-article-footer"><div className="shell"><Link to="/blog"><ArrowLeft size={16}/> Back to all articles</Link></div></section>
   </article>;
