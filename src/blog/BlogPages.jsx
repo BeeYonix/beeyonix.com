@@ -8,13 +8,29 @@ import './blog.css';
 const LISTING_FIELDS = 'id,title,slug,excerpt,category,published_at,meta_description,cover_image_url,cover_image_alt';
 const ARTICLE_FIELDS = 'id,title,slug,excerpt,content_html,category,author,published_at,updated_at,seo_title,meta_description,canonical_url,cover_image_url,cover_image_alt,faqs,reading_minutes,primary_keyword,secondary_keywords,schema_mode,custom_schema';
 
-function prepareArticleContent(html = '') {
+function prepareArticleContent(html = '', articleTitle = '') {
   const clean = sanitizeEditorHtml(html);
   if (typeof window === 'undefined' || !window.DOMParser) return { html: clean, headings: [] };
   const doc = new DOMParser().parseFromString(`<div>${clean}</div>`, 'text/html');
+  const root = doc.body.firstElementChild;
+  let toc = null;
+  const guideLabel = Array.from(root?.children || []).find(node => node.tagName === 'P' && /^in this guide$/i.test(node.textContent.trim()));
+  const guideList = guideLabel?.nextElementSibling;
+  if (guideLabel && guideList?.tagName === 'OL') {
+    const items = Array.from(guideList.querySelectorAll('a[href^="#"]')).map(link => ({ id: decodeURIComponent(link.getAttribute('href').slice(1)), label: link.textContent.trim() })).filter(item => item.id && item.label);
+    if (items.length) {
+      toc = { label: guideLabel.textContent.trim(), items };
+      guideLabel.remove();
+      guideList.remove();
+    }
+  }
+  const firstHeading = root?.querySelector('h2');
+  if (articleTitle && firstHeading?.textContent.trim() === articleTitle.trim()) firstHeading.remove();
+  const bodyByline = Array.from(root?.querySelectorAll('p') || []).find(node => /^By the BeeYonix Team\s*[·•]/i.test(node.textContent.trim()));
+  bodyByline?.remove();
   const headings = [];
   const used = new Set();
-  doc.body.firstElementChild?.querySelectorAll('h2,h3').forEach((heading) => {
+  root?.querySelectorAll('h2,h3').forEach((heading) => {
     const label = heading.textContent.trim();
     const base = slugify(label) || 'section';
     let id = base;
@@ -24,7 +40,7 @@ function prepareArticleContent(html = '') {
     heading.id = id;
     headings.push({ id, label, level: Number(heading.tagName.slice(1)) });
   });
-  return { html: doc.body.firstElementChild?.innerHTML || clean, headings };
+  return { html: root?.innerHTML || clean, headings, toc };
 }
 
 function takeServerPayload(id) {
@@ -127,6 +143,7 @@ export function BlogListingPage() {
       {!loading && !error && visiblePosts.length > 0 && <div className="by-blog-grid">{visiblePosts.map(post => <BlogCard key={post.id} post={post}/>)}</div>}
       {!loading && !error && posts.length === 0 && <div className="by-blog-empty"><FileText size={34}/><h3>New ideas are on the way.</h3><p>BeeYonix articles will appear here once they are published.</p></div>}
       {!loading && !error && posts.length > 0 && visiblePosts.length === 0 && <div className="by-blog-empty"><h3>No articles in this category yet.</h3></div>}
+      {!loading && !error && posts.length > 0 && <section className="by-blog-listing-cta"><div><span className="by-blog-kicker">BUILDING A WEBSITE?</span><h2>Plan your next digital project with BeeYonix.</h2><p>Explore our website services or tell us what you are planning.</p></div><Link to="/websites">Explore website services <ArrowRight size={17}/></Link></section>}
     </section>
   </div>;
 }
@@ -137,7 +154,7 @@ export function BlogPostPage() {
   const [post, setPost] = useState(serverPost);
   const [loading, setLoading] = useState(!serverPost);
   const [error, setError] = useState('');
-  const articleContent = useMemo(() => prepareArticleContent(post?.content_html || ''), [post?.content_html]);
+  const articleContent = useMemo(() => prepareArticleContent(post?.content_html || '', post?.title || ''), [post?.content_html, post?.title]);
   const initialSlug = React.useRef(serverPost?.slug || '');
   useEffect(() => {
     if (initialSlug.current === slug) { initialSlug.current = ''; return; }
@@ -202,6 +219,7 @@ export function BlogPostPage() {
 
   const hasVisibleFaqHeading = /<h[2-4]\b[^>]*>[^<]*frequently asked questions[^<]*<\/h[2-4]>/i.test(post.content_html || '');
   const visibleFaqs = !hasVisibleFaqHeading && Array.isArray(post.faqs) ? post.faqs.filter(faq => faq?.question && faq?.answer) : [];
+  const contents = articleContent.toc?.items?.length ? articleContent.toc.items : articleContent.headings.filter(item => item.level === 2);
 
   return <article className="by-blog-article">
     <header className="by-blog-article-hero"><div className="shell">
@@ -214,7 +232,7 @@ export function BlogPostPage() {
     </div></header>
     {post.cover_image_url && <div className="shell by-blog-cover"><img src={post.cover_image_url} alt={post.cover_image_alt || post.title}/></div>}
     <div className="shell by-blog-article-layout">
-      <div className="by-blog-article-body"><div className="by-blog-contents-card"><span className="by-blog-kicker">IN THIS GUIDE</span><nav aria-label="Article contents"><ol>{articleContent.headings.filter(item => item.level === 2).map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></nav></div><div className="by-blog-article-rich" dangerouslySetInnerHTML={{ __html: articleContent.html }}/>{visibleFaqs.length > 0 && <section className="by-blog-faqs"><h2>Frequently Asked Questions</h2>{visibleFaqs.map((faq, index) => <div className="by-blog-faq-item" key={`${index}-${faq.question}`}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}<section className="by-blog-inline-cta"><div><span className="by-blog-kicker">PLANNING A WEBSITE?</span><h2>Get a clear scope before you commit.</h2><p>Tell us what you’re building. We’ll help map the right approach, features and next steps for your budget.</p></div><Link to="/contact">Discuss your project <ArrowRight size={17}/></Link></section></div>
+      <div className="by-blog-article-body">{contents.length > 0 && <div className="by-blog-contents-card"><span className="by-blog-kicker">{articleContent.toc?.label || 'IN THIS GUIDE'}</span><nav aria-label="Article contents"><ol>{contents.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></nav></div>}<div className="by-blog-article-rich" dangerouslySetInnerHTML={{ __html: articleContent.html }}/>{visibleFaqs.length > 0 && <section className="by-blog-faqs"><h2>Frequently Asked Questions</h2>{visibleFaqs.map((faq, index) => <div className="by-blog-faq-item" key={`${index}-${faq.question}`}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>}<section className="by-blog-inline-cta"><div><span className="by-blog-kicker">PLANNING A WEBSITE?</span><h2>Get a clear scope before you commit.</h2><p>Tell us what you’re building. We’ll help map the right approach, features and next steps for your budget.</p></div><Link to="/contact">Discuss your project <ArrowRight size={17}/></Link></section></div>
       <aside className="by-blog-article-aside"><div><span className="by-blog-kicker">NEED A DIGITAL PARTNER?</span><h3>Let’s turn your idea into something useful.</h3><p>Talk with BeeYonix about a business website, ecommerce store or custom application.</p><Link to="/contact">Request a project estimate <ArrowRight size={16}/></Link><Link className="by-blog-aside-secondary" to="/websites">Explore website services <ArrowRight size={15}/></Link><Link className="by-blog-aside-secondary" to="/custom-apps">Explore custom apps <ArrowRight size={15}/></Link></div></aside>
     </div>
     <section className="by-blog-article-footer"><div className="shell"><Link to="/blog"><ArrowLeft size={16}/> Back to all articles</Link></div></section>

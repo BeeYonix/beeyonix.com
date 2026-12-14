@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/blog/blog-website-development-cost-in-india-2026",
+      "destination": "/blog/website-development-cost-india-2026",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
